@@ -1,0 +1,190 @@
+[
+  {
+    "evento_id": "2026-11-27_culto_de_acao_de_gracas_1930",
+    "data": "2026-11-27",
+    "hora": "19:30",
+    "tipo": "Culto de Ação de Graças",
+    "tema": "O DEUS QUE OUVE E RESPONDE",
+    "serie": "Salmo 116.1-2 NVT",
+    "pregador": "Pr. Fábio Félix",
+    "dirigente": "Presidência IBNS",
+    "ordem": [
+      {
+        "etapa": "Abertura — Cântico: Gratidão (Gratitude)",
+        "min": 5,
+        "tipo": "musica",
+        "responsavel": "Ministério de Louvor",
+        "musica": {
+          "titulo": "Gratidão (Gratitude)",
+          "artista": "Bruna Olly",
+          "tom": "D",
+          "bpm": 70,
+          "youtube": "https://www.youtube.com/watch?v=WLM7GbpHj8U",
+          "cifra": "https://www.cifraclub.com.br/bruna-olly/gratidao/"
+        }
+      },
+      {
+        "etapa": "Recitar o Tema, Leitura Bíblica (Sl 116.1-2) e Oração",
+        "min": 5,
+        "tipo": "liturgia",
+        "responsavel": "Pr. Fábio Félix",
+        "musica": null
+      },
+      {
+        "etapa": "Cânticos Congregacionais — Pout-Pourri de Gratidão",
+        "min": 15,
+        "tipo": "musica",
+        "responsavel": "Ministério de Louvor & Congregação",
+        "musica": {
+          "titulo": "Pout-pourri: Senhor Meu Deus / Firme nas Promessas / Maravilhosa Graça / Cristo Já Ressuscitou / Mas Eu Sei em Quem Tenho Crido",
+          "artista": "Hinário Tradicional",
+          "tom": "G",
+          "bpm": 80,
+          "youtube": "https://www.youtube.com/live/T3bIf4DcLfA?si=hPSqtjnpeEXEj1x0",
+          "cifra": ""
+        }
+      },
+      {
+        "etapa": "Texto 1: Deus ouviu o clamor e libertou Israel (Êx 2:23-25; 3:7-8; 15:1-2)",
+        "min": 7,
+        "tipo": "liturgia",
+        "responsavel": "Dirigente & Congregação",
+        "musica": null
+      },
+      {
+        "etapa": "Testemunho 1 & Cântico de Ação de Graças",
+        "min": 6,
+        "tipo": "especial",
+        "responsavel": "Membro Convocado",
+        "musica": {
+          "titulo": "Mil Motivos",
+          "artista": "Raquel Novaes e Fernandinho",
+          "tom": "E",
+          "bpm": 74,
+          "youtube": "https://www.youtube.com/watch?v=IhQlArzkCLU",
+          "cifra": ""
+        }
+      },
+      {
+        "etapa": "Texto 2: Deus respondeu a oração de Ana (1Sm 1:9-20; 2:1-10)",
+        "min": 7,
+        "tipo": "liturgia",
+        "responsavel": "Dirigente & Congregação",
+        "musica": null
+      },
+      {
+        "etapa": "Testemunho 2 & Cântico de Ação de Graças",
+        "min": 6,
+        "tipo": "especial",
+        "responsavel": "Membro Convocado",
+        "musica": {
+          "titulo": "Oração",
+          "artista": "Ministério de Louvor",
+          "tom": "A",
+          "bpm": 68,
+          "youtube": "https://www.youtube.com/watch?v=0EJcJqicgrg",
+          "cifra": ""
+        }
+      },
+      {
+        "etapa": "Texto 3: Deus libertou Pedro da prisão (At 12:1-17)",
+        "min": 7,
+        "tipo": "liturgia",
+        "responsavel": "Dirigente & Congregação",
+        "musica": null
+      },
+      {
+        "etapa": "Testemunho 3 & Cântico de Ação de Graças",
+        "min": 6,
+        "tipo": "especial",
+        "responsavel": "Membro Convocado",
+        "musica": null
+      },
+      {
+        "etapa": "Texto 4: Deus transformou o luto em alegria (Sl 30:1-12)",
+        "min": 7,
+        "tipo": "liturgia",
+        "responsavel": "Dirigente & Congregação",
+        "musica": null
+      },
+      {
+        "etapa": "Testemunho 4 & Cântico de Ação de Graças",
+        "min": 6,
+        "tipo": "especial",
+        "responsavel": "Membro Convocado",
+        "musica": null
+      },
+      {
+        "etapa": "Texto 5: Deus salvou Jonas e restaurou sua vida (Jn 2:1-10)",
+        "min": 7,
+        "tipo": "liturgia",
+        "responsavel": "Dirigente & Congregação",
+        "musica": null
+      },
+      {
+        "etapa": "Testemunho 5 & Cântico de Ação de Graças",
+        "min": 6,
+        "tipo": "especial",
+        "responsavel": "Membro Convocado",
+        "musica": null
+      },
+      {
+        "etapa": "Texto 6: Cura da lepra recebida com gratidão (Lc 17:11-19)",
+        "min": 7,
+        "tipo": "liturgia",
+        "responsavel": "Dirigente & Congregação",
+        "musica": null
+      },
+      {
+        "etapa": "Testemunho 6 & Cântico de Ação de Graças",
+        "min": 6,
+        "tipo": "especial",
+        "responsavel": "Membro Convocado",
+        "musica": null
+      },
+      {
+        "etapa": "Texto 7: Deus ouviu a voz e livrou da morte (Sl 116:1-14)",
+        "min": 7,
+        "tipo": "liturgia",
+        "responsavel": "Dirigente & Congregação",
+        "musica": null
+      },
+      {
+        "etapa": "Testemunho 7 & Cântico de Ação de Graças",
+        "min": 6,
+        "tipo": "especial",
+        "responsavel": "Membro Convocado",
+        "musica": null
+      },
+      {
+        "etapa": "Reflexão da Palavra de Deus",
+        "min": 25,
+        "tipo": "mensagem",
+        "responsavel": "Pr. Fábio Félix",
+        "musica": null
+      },
+      {
+        "etapa": "Agradecimentos, Cântico Final e Bênção Apostólica",
+        "min": 7,
+        "tipo": "bencao",
+        "responsavel": "Pastoral & Liderança",
+        "musica": null
+      },
+      {
+        "etapa": "Jantar de Ação de Graças & Comunhão",
+        "min": 60,
+        "tipo": "especial",
+        "responsavel": "Toda a Igreja",
+        "musica": null
+      }
+    ],
+    "escala": [
+      { "funcao": "Pregador / Reflexão", "nome": "Pr. Fábio Félix" },
+      { "funcao": "Dirigente", "nome": "Kinho / Presidência" },
+      { "funcao": "Ministério de Louvor", "nome": "Equipe de Louvor IBNS" },
+      { "funcao": "Transmissão & Mídia", "nome": "Equipe Multimídia" },
+      { "funcao": "Recepção & Boas-Vindas", "nome": "Equipe de Recepção" },
+      { "funcao": "Equipe do Jantar", "nome": "Ministério de Eventos" }
+    ]
+  }
+]

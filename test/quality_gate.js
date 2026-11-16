@@ -1,7 +1,7 @@
 /**
- * Quality Gate & Security Test Suite - Site IBNS (Sprint 2)
+ * Quality Gate & Security Test Suite - Site IBNS (Sprint 3)
  * Executado por Diego (QA) e Murilo (DevSecOps)
- * Cobertura de Templates Litúrgicos, Integração Holyrics, JSON Enriquecido e Visão da Equipe
+ * Cobertura de Holyrics Ao Vivo Global, UX Pública vs Equipe, Admin Gear, Playlist e Culto de Ação de Graças
  */
 
 const fs = require('fs');
@@ -10,7 +10,7 @@ const assert = require('assert');
 const vm = require('vm');
 
 console.log('====================================================');
-console.log('⛪ QUALITY GATE & SECURITY AUDIT · SITE IBNS (SPRINT 2)');
+console.log('⛪ QUALITY GATE & SECURITY AUDIT · SITE IBNS (SPRINT 3)');
 console.log('====================================================\n');
 
 let passCount = 0;
@@ -73,7 +73,7 @@ const requiredIds = [
   'admin-content',
   'modal-senha',
 
-  // Integração Litúrgica & Holyrics (Sprint 2)
+  // Integração Litúrgica & Holyrics (Sprint 2 + Sprint 3)
   'integracao-section',
   'integracao-tab-json',
   'integracao-tab-holyrics',
@@ -85,6 +85,7 @@ const requiredIds = [
   'btn-importar-json',
   'json-file-input',
   'json-import-log',
+  'btn-carregar-acao-gracas',
   'holyrics-api-key',
   'holyrics-token',
   'btn-testar-holyrics',
@@ -94,7 +95,14 @@ const requiredIds = [
   'holyrics-status-msg',
   'holyrics-live-preview',
   'holyrics-live-widget',
+  'holyrics-live-title',
   'holyrics-live-text',
+  'btn-holyrics-expand',
+  'holyrics-live-full-panel',
+  'holyrics-live-full-text',
+
+  // Navegação Topo (Sprint 3)
+  'admin-gear-btn',
 
   // Formulário do Evento & Templates
   'btn-open-form',
@@ -195,12 +203,17 @@ const requiredFunctions = [
   'importarJSONPlanejamento',
   'carregarArquivoJSON',
   'preencherExemploJSON',
+  'carregarJSONAcaoDeGracas',
   'baixarTemplateCultoJSON',
   'getHolyricsConfig',
   'holyricsRequest',
   'testarConexaoHolyrics',
   'sincronizarRepertorioHolyrics',
   'atualizarHolyricsAoVivo',
+  'toggleHolyricsExpand',
+  'copiarLetraAoVivo',
+  'carregarPlaylistHolyrics',
+  'renderPlaylistHolyrics',
   'formatCurrentPresentation',
   'togglePasswordVisibility',
   'initHolyricsInputs',
@@ -483,6 +496,55 @@ test('Logo 2026: Logo possui contraste branco verificado para visualização no 
 });
 
 // ========================================================
+// 5. Testes da Sprint 3 (Holyrics ao Vivo Global, UX Pública vs Equipe, Admin Gear, Letra Completa e Ação de Graças)
+// ========================================================
+test('Sprint 3: Header possui ícone de configurações (admin-gear-btn) no canto superior direito', () => {
+  assert(content.includes('id="admin-gear-btn"'), 'Botão admin-gear-btn ausente no topo');
+  assert(content.includes("onclick=\"showPage('admin')\""), 'showPage admin ausente no botão');
+  assert(!content.includes('<button onclick="showPage(\'admin\')" class="nav-tab'), 'Painel Admin ainda presente como nav-tab no menu desktop');
+});
+
+test('Sprint 3: Visibilidade Global do Holyrics ao vivo no topo para todos os usuários', () => {
+  assert(content.includes('id="holyrics-live-widget"'), 'Widget live do holyrics ausente');
+  assert(content.includes('id="holyrics-live-title"'), 'Elemento holyrics-live-title ausente');
+  assert(content.includes('id="holyrics-live-text"'), 'Elemento holyrics-live-text ausente');
+  assert(content.includes('id="btn-holyrics-expand"'), 'Botão btn-holyrics-expand ausente');
+  assert(content.includes('id="holyrics-live-full-panel"'), 'Painel de letra completa ausente');
+  assert(content.includes('id="holyrics-live-full-text"'), 'Texto completo da letra ausente');
+});
+
+test('Sprint 3: Expansão de letra completa e cópia rápida (copiarLetraAoVivo e toggleHolyricsExpand)', () => {
+  assert(content.includes('toggleHolyricsExpand'), 'toggleHolyricsExpand ausente');
+  assert(content.includes('copiarLetraAoVivo'), 'copiarLetraAoVivo ausente');
+  assert(content.includes('window.holyricsExpanded'), 'window.holyricsExpanded ausente');
+});
+
+test('Sprint 3: Visão Pública vs Visão da Equipe claramente diferenciadas', () => {
+  assert(content.includes('window.visaoEquipeAtiva'), 'window.visaoEquipeAtiva ausente');
+  assert(content.includes('holyrics-playlist-container'), 'Container holyrics-playlist-container ausente');
+  assert(content.includes('carregarPlaylistHolyrics'), 'Função carregarPlaylistHolyrics ausente');
+  assert(content.includes('renderPlaylistHolyrics'), 'Função renderPlaylistHolyrics ausente');
+});
+
+test('Sprint 3: Arquivo JSON de Culto de Ação de Graças 2026 gerado e válido', () => {
+  const jsonAcaoPath = path.join(__dirname, '..', 'data', 'culto_acao_de_gracas_2026.json');
+  assert(fs.existsSync(jsonAcaoPath), 'Arquivo data/culto_acao_de_gracas_2026.json não encontrado');
+  const jsonContent = JSON.parse(fs.readFileSync(jsonAcaoPath, 'utf8'));
+  assert(Array.isArray(jsonContent) && jsonContent.length > 0, 'JSON de ação de graças vazio');
+  const evento = jsonContent[0];
+  assert.strictEqual(evento.data, '2026-11-27', 'Data deve ser 2026-11-27');
+  assert.strictEqual(evento.tema, 'O DEUS QUE OUVE E RESPONDE', 'Tema deve ser O DEUS QUE OUVE E RESPONDE');
+  assert.strictEqual(evento.pregador, 'Pr. Fábio Félix', 'Pregador deve ser Pr. Fábio Félix');
+  assert.strictEqual(evento.ordem.length, 20, `Esperado 20 momentos litúrgicos, recebido ${evento.ordem.length}`);
+});
+
+test('Sprint 3: Botão de Ação de Graças no Painel Admin pré-carrega JSON completo', () => {
+  assert(content.includes('id="btn-carregar-acao-gracas"'), 'Botão btn-carregar-acao-gracas ausente');
+  assert(content.includes('carregarJSONAcaoDeGracas'), 'Função carregarJSONAcaoDeGracas ausente');
+  assert(content.includes('CULTO_ACAO_DE_GRACAS_DATA'), 'CULTO_ACAO_DE_GRACAS_DATA ausente');
+});
+
+// ========================================================
 // 5. Testes de Conformidade Apple HIG & Safe-Areas
 // ========================================================
 test('CSS inclui suporte estrito a Safe-Areas do iPhone e Android', () => {
@@ -521,7 +583,7 @@ console.log(`FALHAS: ${failCount}`);
 console.log('====================================================');
 
 if (failCount === 0) {
-  console.log('\n🌟 LAUDO DUPLO OFICIAL: QA-PASS 100% & SEC-PASS HOMOLOGADO (SPRINT 2)!');
+  console.log('\n🌟 LAUDO DUPLO OFICIAL: QA-PASS 100% & SEC-PASS HOMOLOGADO (SPRINT 3)!');
   process.exit(0);
 } else {
   console.error('\n🚫 QUALITY GATE REPROVADO. Corrija as falhas antes do merge.');

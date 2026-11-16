@@ -1,31 +1,36 @@
 {
   "project_id": "site-ibns",
   "project_name": "⛪ Site IBNS (Liturgia, Escalas & Painel)",
-  "badge": "HOMOLOGADO · PROJEÇÃO REAL HOLYRICS, MÁSCARA DE CREDENCIAIS & LOGO BRANCO (150/150 QA-PASS)",
-  "updated_at": "2026-11-10T05:23:00.000Z",
+  "badge": "HOMOLOGADO · SPRINT 3 (167 TESTES QA-PASS & SEC-PASS)",
+  "updated_at": "2026-11-15T21:51:00.000Z",
   "classification": "M",
   "overall_progress": 100,
   "stages": {
     "live_presentation": {
-      "name": "1. Projeção Real Holyrics (GetCurrentPresentation)",
+      "name": "1. Holyrics Ao Vivo para Todos & Expansão de Letra",
       "percent": 100,
-      "status": "Concluído (Substituído GetCPInfo por GetCurrentPresentation, detectando músicas, slides e versículos reais)"
+      "status": "Concluído (Widget live posicionado globalmente no topo com toggle de expansão e cópia rápida de letra)"
     },
-    "credentials_security": {
-      "name": "2. Mascaramento de Chaves de Conexão (***)",
+    "public_vs_team_view": {
+      "name": "2. Diferenciação de Visão Pública vs Equipe & Playlist Mídia",
       "percent": 100,
-      "status": "Concluído (Inputs convertidos para type='password' com botão de alternância e proteção visual)"
+      "status": "Concluído (Visão pública limpa com botão 'Ouvir' e visão de equipe enriquecida com playlist do Holyrics)"
     },
-    "white_logo_contrast": {
-      "name": "3. Logo Oficial IBNS Branco no Fundo Azul",
+    "header_admin_gear": {
+      "name": "3. Painel Admin como Ícone ⚙️ no Header",
       "percent": 100,
-      "status": "Concluído (Substituída logo preta pela versão branca 2026 de alto contraste em assets e inline base64)"
+      "status": "Concluído (Painel Admin movido para ícone de engrenagem no topo direito com botão de retorno)"
+    },
+    "thanksgiving_json": {
+      "name": "4. Geração do JSON Litúrgico de Ação de Graças (27/11)",
+      "percent": 100,
+      "status": "Concluído (JSON oficial com 20 momentos gerado em data/ e espelhado no acervo IBNS)"
     },
     "qa_devsecops": {
-      "name": "4. Quality Gate & Deploy Contínuo (dev -> main)",
+      "name": "5. Quality Gate & Homologação (167 testes)",
       "percent": 100,
-      "status": "Concluído (150/150 testes aprovados QA-PASS 100% e SEC-PASS, GitHub Pages HTTP 200)"
+      "status": "Concluído (167/167 testes aprovados com laudo duplo QA-PASS e SEC-PASS)"
     }
   },
-  "current_sprint": "Refinamento Holyrics Live & Identidade Visual 2026 - Concluído (150/150 QA-PASS)"
+  "current_sprint": "Sprint 3: UX Holyrics Live, Expansão de Letras, Admin no Header e Culto de Ação de Graças"
 }
