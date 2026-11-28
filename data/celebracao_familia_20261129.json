@@ -1,0 +1,163 @@
+[
+  {
+    "igreja": "Igreja Batista Nova Sião",
+    "endereco": "Rua Benfica, 573, Jd. Brasil, São Paulo, SP",
+    "data": "2026-11-29",
+    "tipo": "Celebração da Família",
+    "hora": "10:00",
+    "tema": "O Reflexo da Amizade",
+    "serie": "Amigos para Sempre",
+    "serie_base": "João 15.14-16",
+    "texto_base": "João 15.12; 1 João 1.3,7",
+    "pregador": "Pr. Joel",
+    "dirigente": "A definir",
+    "evento_id": "IBNS_Celebracao_da_Familia_20261129_1000",
+    "ordem": [
+      {
+        "hora": "10:00",
+        "etapa": "Vídeo Devocional / Abertura",
+        "min": 5,
+        "tipo": "liturgia",
+        "responsavel": "Multimídia — A definir",
+        "observacoes": "",
+        "musica": null
+      },
+      {
+        "hora": "10:05",
+        "etapa": "Música 1 (Entrada) — Sublime (Ao Vivo)",
+        "min": 5,
+        "tipo": "musica",
+        "responsavel": "Equipe de Louvor IBNS",
+        "observacoes": "Louvor de abertura",
+        "musica": {
+          "titulo": "Sublime (Ao Vivo)",
+          "artista": "fhop music",
+          "tom": "D",
+          "bpm": 0,
+          "youtube": "",
+          "cifra": ""
+        }
+      },
+      {
+        "hora": "10:10",
+        "etapa": "Boas-vindas, Leitura Bíblica e Oração",
+        "min": 5,
+        "tipo": "liturgia",
+        "responsavel": "Direção — A definir",
+        "observacoes": "João 15.12 | 1 João 1.3,7",
+        "musica": null
+      },
+      {
+        "hora": "10:15",
+        "etapa": "Louvor 1 — Tão Profundo",
+        "min": 7,
+        "tipo": "musica",
+        "responsavel": "Equipe de Louvor IBNS",
+        "observacoes": "Cântico congregacional",
+        "musica": {
+          "titulo": "Tão Profundo",
+          "artista": "Ministério Vineyard",
+          "tom": "C",
+          "bpm": 0,
+          "youtube": "",
+          "cifra": ""
+        }
+      },
+      {
+        "hora": "10:22",
+        "etapa": "Louvor 2 — Cantarei Teu Amor Pra Sempre (Ao Vivo)",
+        "min": 7,
+        "tipo": "musica",
+        "responsavel": "Equipe de Louvor IBNS",
+        "observacoes": "Cântico congregacional",
+        "musica": {
+          "titulo": "Cantarei Teu Amor Pra Sempre (Ao Vivo)",
+          "artista": "Comunidade Carisma (Alexandre Magnani)",
+          "tom": "",
+          "bpm": 0,
+          "youtube": "",
+          "cifra": ""
+        }
+      },
+      {
+        "hora": "10:29",
+        "etapa": "Dízimos e Ofertas — Louvor 3: Amigo Fiel",
+        "min": 7,
+        "tipo": "musica",
+        "responsavel": "Equipe de Louvor IBNS",
+        "observacoes": "Momento de gratidão e ofertório (2Co 9.7)",
+        "musica": {
+          "titulo": "Amigo Fiel (Ao Vivo)",
+          "artista": "Diante do Trono",
+          "tom": "G",
+          "bpm": 0,
+          "youtube": "",
+          "cifra": ""
+        }
+      },
+      {
+        "hora": "10:36",
+        "etapa": "Oração de transição",
+        "min": 3,
+        "tipo": "oracao",
+        "responsavel": "Direção — A definir",
+        "observacoes": "",
+        "musica": null
+      },
+      {
+        "hora": "10:39",
+        "etapa": "Mensagem — O Reflexo da Amizade",
+        "min": 40,
+        "tipo": "mensagem",
+        "responsavel": "Pr. Joel",
+        "observacoes": "João 15.12 | 1 João 1.3,7",
+        "musica": null
+      },
+      {
+        "hora": "11:19",
+        "etapa": "Avisos da Igreja",
+        "min": 5,
+        "tipo": "aviso",
+        "responsavel": "A definir",
+        "observacoes": "Inclui Campanha de Alimentos",
+        "musica": null
+      },
+      {
+        "hora": "11:24",
+        "etapa": "Louvor Final — Grato Sou (Ao Vivo)",
+        "min": 6,
+        "tipo": "musica",
+        "responsavel": "Equipe de Louvor IBNS",
+        "observacoes": "Louvor de resposta e encerramento da série",
+        "musica": {
+          "titulo": "Grato Sou (Ao Vivo)",
+          "artista": "O Canto das Igrejas",
+          "tom": "D",
+          "bpm": 0,
+          "youtube": "",
+          "cifra": ""
+        }
+      },
+      {
+        "hora": "11:30",
+        "etapa": "Encerramento / Bênção final",
+        "min": 3,
+        "tipo": "bencao",
+        "responsavel": "Pastoral / Direção",
+        "observacoes": "",
+        "musica": null
+      }
+    ],
+    "escala": [
+      { "funcao": "Direção do Culto", "nome": "A definir" },
+      { "funcao": "Recepção", "nome": "A definir" },
+      { "funcao": "Segurança", "nome": "A definir" },
+      { "funcao": "Louvor", "nome": "Equipe de Louvor IBNS" },
+      { "funcao": "Pregação", "nome": "Pr. Joel" },
+      { "funcao": "Avisos", "nome": "A definir" },
+      { "funcao": "Encerramento / Bênção", "nome": "A definir" },
+      { "funcao": "Som", "nome": "A definir" },
+      { "funcao": "Multimídia", "nome": "A definir" }
+    ]
+  }
+]
