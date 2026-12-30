@@ -1,0 +1,108 @@
+{
+  "igreja": "Igreja Batista Nova Sião",
+  "endereco": "Rua Benfica, 573, Jd. Brasil, São Paulo, SP",
+  "data": "2026-12-18",
+  "tipo": "Apresentação Peça de Natal",
+  "hora": "20:00",
+  "tema": "Um Sonho de Natal na Fábrica de Brinquedos",
+  "serie": "Chegou o Natal",
+  "serie_base": "Mateus 2.1-12",
+  "texto_base": "Mateus 2.1-12",
+  "pregador": "A definir",
+  "dirigente": "A definir",
+  "evento_id": "IBNS_Peca_de_Natal_20261218_2000",
+  "holyrics_event_id": "1797621538800",
+  "ordem": [
+    {
+      "hora": "19:50",
+      "etapa": "Pré-Culto & Abertura",
+      "min": 10,
+      "tipo": "liturgia",
+      "responsavel": "Multimídia — Fábio Félix ⏳",
+      "observacoes": "Bem Vindo 3.mp4 + contagem regressiva de 10 min",
+      "musica": null
+    },
+    {
+      "hora": "20:00",
+      "etapa": "Louvor de Abertura — Músicas 1 a 3",
+      "min": 15,
+      "tipo": "musica",
+      "responsavel": "IBNS - Min. Louvor & Adoração (Vocal: Beatriz ⏳, Leandro Guedes de Oliveira ⏳, Lilian Santana Rocha ⏳)",
+      "observacoes": "3 canções",
+      "musica": [
+        {
+          "id": "1797621919075",
+          "titulo": "Nasce Jesus",
+          "artista": "Denize Montiel",
+          "tom": null,
+          "bpm": null,
+          "video": "https://youtu.be/0cNNDwlakAA?si=9AmbfoA-CCAGeeQr",
+          "youtube": "https://youtu.be/0cNNDwlakAA?si=9AmbfoA-CCAGeeQr",
+          "letra": null,
+          "cifra": null,
+          "audio": null,
+          "estrutura": "V1 -> Pré-Refrão -> Refrão -> V2 -> Pré-Refrão -> Refrão",
+          "observacao": "VideoLETRA vinculado no LouveApp: Bruna Karla (youtu.be/0cNNDwlakAA)"
+        },
+        {
+          "id": "1797621919758",
+          "titulo": "Noite de Paz",
+          "artista": "Os Meireles",
+          "tom": null,
+          "bpm": null,
+          "video": "https://youtu.be/U1YXnbOvx7A",
+          "youtube": "https://youtu.be/U1YXnbOvx7A",
+          "letra": null,
+          "cifra": null,
+          "audio": null,
+          "estrutura": "V1 -> V2 -> V3"
+        },
+        {
+          "id": "1771158726744",
+          "titulo": "Maravilhosa Graça",
+          "artista": "Drops INA",
+          "tom": "A",
+          "bpm": 105,
+          "video": "https://youtu.be/nv-T2_JPKZA",
+          "youtube": "https://youtu.be/nv-T2_JPKZA",
+          "letra": "https://m.letras.mus.br/drops-gl-adolescentes/maravilhosa-graca-this-is-amazing-grace/",
+          "cifra": "https://m.cifraclub.com.br/drops-gl-adolescentes/maravilhosa-graca/",
+          "audio": "https://www.deezer.com/track/642013872",
+          "estrutura": "V1 -> Refrão -> V2 -> Refrão -> Ponte (4x) -> Refrão -> Final"
+        }
+      ]
+    },
+    {
+      "hora": "20:15",
+      "etapa": "Apresentação — Peça de Natal",
+      "min": 60,
+      "tipo": "especial",
+      "responsavel": "Sião Kids / Elenco",
+      "observacoes": "Um Sonho de Natal na Fábrica de Brinquedos",
+      "musica": null
+    },
+    {
+      "hora": "21:15",
+      "etapa": "Encerramento & Saída",
+      "min": 5,
+      "tipo": "bencao",
+      "responsavel": "Equipe IBNS",
+      "observacoes": "",
+      "musica": null
+    }
+  ],
+  "escala": [
+    {
+      "funcao": "Vocalista",
+      "nome": "Beatriz ⏳, Leandro Guedes de Oliveira ⏳, Lilian Santana Rocha ⏳"
+    },
+    {
+      "funcao": "Multimídia",
+      "nome": "Fábio Félix ⏳"
+    },
+    {
+      "funcao": "Sem função (LouveApp)",
+      "nome": "Anna Júlia Rodrigues de Araújo ✅, Carla Fernanda Soares Araujo ✅, Jeane Inácio ✅ (Pendentes ⏳: Bruno César de Oliveira, Bruno Trindade, César Henrique Matos de Oliveira, Fabio Felix, Isa santos, Julia Soares, Maiara, Marcos Roberto Martins de Oliveira, Matheus Moraes, Renato Ignacio, Rodney conde sabio, Tarcísio Mota, Wilmara Cristina)"
+    }
+  ]
+}

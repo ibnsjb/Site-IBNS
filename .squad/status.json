@@ -1,36 +1,41 @@
 {
   "project_id": "site-ibns",
-  "project_name": "⛪ Site IBNS (Liturgia, Escalas & Painel)",
-  "badge": "HOMOLOGADO · SPRINT 3 (167 TESTES QA-PASS & SEC-PASS)",
-  "updated_at": "2026-11-15T21:51:00.000Z",
+  "project_name": "Site IBNS (Liturgia, Escalas & Painel)",
+  "badge": "SPRINT 4 · HOMOLOGADO (199 QA-PASS · SEC-PASS · 9.5/10)",
+  "updated_at": "2026-12-30T15:13:00.000Z",
   "classification": "M",
   "overall_progress": 100,
   "stages": {
-    "live_presentation": {
-      "name": "1. Holyrics Ao Vivo para Todos & Expansão de Letra",
+    "dba_rls": {
+      "name": "1. Tabelas RLS Supabase Orbit (ibns_holyrics_profiles / admin + PBKDF2)",
       "percent": 100,
-      "status": "Concluído (Widget live posicionado globalmente no topo com toggle de expansão e cópia rápida de letra)"
+      "status": "Concluído (RLS ON, REVOKE ALL, CHECK PBKDF2-SHA256 100k)"
     },
-    "public_vs_team_view": {
-      "name": "2. Diferenciação de Visão Pública vs Equipe & Playlist Mídia",
+    "edge_relay_v3": {
+      "name": "2. Edge Function holyrics-relay v3 (PBKDF2 + Whitelist + Cache/Rate-Limit)",
       "percent": 100,
-      "status": "Concluído (Visão pública limpa com botão 'Ouvir' e visão de equipe enriquecida com playlist do Holyrics)"
+      "status": "Concluído (v3 ACTIVE em sa-east-1; 14/14 smoke-tests ao vivo aprovados)"
     },
-    "header_admin_gear": {
-      "name": "3. Painel Admin como Ícone ⚙️ no Header",
+    "frontend_cloud_ui": {
+      "name": "3. Refatoração Site-IBNS/index.html (Zero Secrets + UI Multi-dispositivo)",
       "percent": 100,
-      "status": "Concluído (Painel Admin movido para ícone de engrenagem no topo direito com botão de retorno)"
+      "status": "Concluído (esc() completo, validação https?/bpm, mín. 12 chars)"
     },
-    "thanksgiving_json": {
-      "name": "4. Geração do JSON Litúrgico de Ação de Graças (27/11)",
+    "qa_suite": {
+      "name": "4. Quality Gate Automatizado (199 testes)",
       "percent": 100,
-      "status": "Concluído (JSON oficial com 20 momentos gerado em data/ e espelhado no acervo IBNS)"
+      "status": "Concluído (199/199 aprovados, zero literais secretos)"
     },
-    "qa_devsecops": {
-      "name": "5. Quality Gate & Homologação (167 testes)",
+    "sec_and_grader": {
+      "name": "5. Auditoria Independente (/security-audit + quality-grader >= 9,0)",
       "percent": 100,
-      "status": "Concluído (167/167 testes aprovados com laudo duplo QA-PASS e SEC-PASS)"
+      "status": "APPROVED · 9.5/10 · SEC-PASS (Attempt 3/5)"
+    },
+    "docs_and_deploy": {
+      "name": "6. Docs/CONTINUIDADE + Merge main + Publicação GitHub Pages",
+      "percent": 100,
+      "status": "Concluído (Supabase v3 LIVE, merge dev -> main publicado em ibnsjb/Site-IBNS)"
     }
   },
-  "current_sprint": "Sprint 3: UX Holyrics Live, Expansão de Letras, Admin no Header e Culto de Ação de Graças"
+  "current_sprint": "Sprint 4: Configuração Holyrics Multi-dispositivo na Nuvem & Zero Segredos no Cliente (Homologada)"
 }

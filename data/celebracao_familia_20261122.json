@@ -1,0 +1,218 @@
+[
+  {
+    "igreja": "Igreja Batista Nova Sião",
+    "endereco": "Rua Benfica, 573, Jd. Brasil, São Paulo, SP",
+    "data": "2026-11-22",
+    "tipo": "Celebração da Família",
+    "hora": "10:00",
+    "tema": "As Evidências da Amizade",
+    "serie": "Amigos para Sempre",
+    "serie_base": "João 15.14-16",
+    "texto_base": "João 15.14; Tiago 2.23",
+    "pregador": "Chiquinho",
+    "dirigente": "A definir",
+    "youtube_id": "dgKN_PWNWJc",
+    "youtube_url": "https://www.youtube.com/watch?v=dgKN_PWNWJc",
+    "evento_id": "IBNS_Celebracao_da_Familia_20261122_1000",
+    "ordem": [
+      {
+        "hora": "10:00",
+        "etapa": "Vídeo Devocional / Abertura",
+        "min": 5,
+        "tipo": "liturgia",
+        "responsavel": "Multimídia — César Henrique",
+        "observacoes": ""
+      },
+      {
+        "hora": "10:05",
+        "etapa": "Música 1 (Entrada) — Venham à Mesa",
+        "min": 5,
+        "tipo": "musica",
+        "responsavel": "Carla Fernanda & Equipe",
+        "observacoes": "Música de abertura / chamada à adoração",
+        "musica": {
+          "titulo": "Venham à Mesa",
+          "artista": "O Canto das Igrejas",
+          "tom": "C",
+          "bpm": 0,
+          "youtube": "",
+          "cifra": "https://www.cifraclub.com.br/o-canto-das-igrejas/venham-a-mesa/"
+        }
+      },
+      {
+        "hora": "10:10",
+        "etapa": "Boas-vindas, Leitura Bíblica e Oração",
+        "min": 5,
+        "tipo": "liturgia",
+        "responsavel": "Direção do Culto",
+        "observacoes": "João 15.14 | Tiago 2.23"
+      },
+      {
+        "hora": "10:15",
+        "etapa": "Louvor 1 — Um Grande Amigo",
+        "min": 7,
+        "tipo": "musica",
+        "responsavel": "Carla Fernanda & Equipe",
+        "observacoes": "Cântico congregacional temático da série",
+        "musica": {
+          "titulo": "Um Grande Amigo",
+          "artista": "Joceli Julião",
+          "tom": "G",
+          "bpm": 0,
+          "youtube": "",
+          "cifra": "https://www.cifraclub.com.br/joceli-juliao/um-grande-amigo/"
+        }
+      },
+      {
+        "hora": "10:22",
+        "etapa": "Louvor 2 — Rendido Estou",
+        "min": 7,
+        "tipo": "musica",
+        "responsavel": "Carla Fernanda & Equipe",
+        "observacoes": "Momento de entrega e adoração",
+        "musica": {
+          "titulo": "Rendido Estou (Arms Open Wide)",
+          "artista": "Aline Barros",
+          "tom": "D",
+          "bpm": 0,
+          "youtube": "",
+          "cifra": "https://www.cifraclub.com.br/aline-barros/rendido-estou/"
+        }
+      },
+      {
+        "hora": "10:29",
+        "etapa": "Dízimos e Ofertas — Louvor 3: Alfa e Ômega",
+        "min": 7,
+        "tipo": "musica",
+        "responsavel": "Carla Fernanda & Equipe",
+        "observacoes": "Ministração de gratidão e dízimos",
+        "musica": {
+          "titulo": "Alfa e Ômega",
+          "artista": "Marine Friesen",
+          "tom": "E",
+          "bpm": 0,
+          "youtube": "",
+          "cifra": "https://www.cifraclub.com.br/marine-friesen/alfa-e-omega/"
+        }
+      },
+      {
+        "hora": "10:36",
+        "etapa": "Momento Especial — Sião Kids",
+        "min": 10,
+        "tipo": "especial",
+        "responsavel": "Equipe Sião Kids",
+        "observacoes": "Participação especial no 4º domingo do mês: Abraão, amigo de Deus que obedece com alegria"
+      },
+      {
+        "hora": "10:46",
+        "etapa": "Oração de transição",
+        "min": 3,
+        "tipo": "oracao",
+        "responsavel": "Direção do Culto",
+        "observacoes": ""
+      },
+      {
+        "hora": "10:49",
+        "etapa": "Mensagem — As Evidências da Amizade",
+        "min": 40,
+        "tipo": "mensagem",
+        "responsavel": "Chiquinho",
+        "observacoes": "João 15.14 | Tiago 2.23"
+      },
+      {
+        "hora": "11:29",
+        "etapa": "Avisos da Igreja",
+        "min": 5,
+        "tipo": "aviso",
+        "responsavel": "A definir",
+        "observacoes": ""
+      },
+      {
+        "hora": "11:34",
+        "etapa": "Louvor Final — Se Não For Pra Te Adorar",
+        "min": 5,
+        "tipo": "musica",
+        "responsavel": "Carla Fernanda & Equipe",
+        "observacoes": "Louvor pós-mensagem e apelo",
+        "musica": {
+          "titulo": "Se Não For Pra Te Adorar",
+          "artista": "Fernandinho",
+          "tom": "D",
+          "bpm": 0,
+          "youtube": "",
+          "cifra": "https://www.cifraclub.com.br/fernandinho/se-nao-for-pra-te-adorar/"
+        }
+      },
+      {
+        "hora": "11:39",
+        "etapa": "Encerramento / Bênção final",
+        "min": 3,
+        "tipo": "bencao",
+        "responsavel": "Pastoral / Direção",
+        "observacoes": ""
+      }
+    ],
+    "escala": [
+      {
+        "funcao": "Pregação",
+        "nome": "Chiquinho"
+      },
+      {
+        "funcao": "Ministro de Louvor",
+        "nome": "Carla Fernanda"
+      },
+      {
+        "funcao": "Vocalista",
+        "nome": "Carla Fernanda"
+      },
+      {
+        "funcao": "Violão",
+        "nome": "Bruno César de Oliveira"
+      },
+      {
+        "funcao": "Guitarra",
+        "nome": "Bruno César de Oliveira"
+      },
+      {
+        "funcao": "Bateria",
+        "nome": "Anna Júlia Rodrigues"
+      },
+      {
+        "funcao": "Mesa de Som",
+        "nome": "César Henrique (Kinho)"
+      },
+      {
+        "funcao": "Multimídia",
+        "nome": "César Henrique (Kinho)"
+      },
+      {
+        "funcao": "Fotografia",
+        "nome": "Isa Santos"
+      },
+      {
+        "funcao": "Apoio / Louvor",
+        "nome": "Jeane Inácio"
+      },
+      {
+        "funcao": "Direção do Culto",
+        "nome": "A definir"
+      },
+      {
+        "funcao": "Recepção",
+        "nome": "A definir"
+      },
+      {
+        "funcao": "Segurança",
+        "nome": "A definir"
+      },
+      {
+        "funcao": "Avisos",
+        "nome": "A definir"
+      },
+      {
+        "funcao": "Encerramento / Bênção",
+        "nome": "A definir"
+      }
+    ]
+  }
+]

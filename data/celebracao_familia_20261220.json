@@ -1,0 +1,215 @@
+{
+  "igreja": "Igreja Batista Nova Sião",
+  "endereco": "Rua Benfica, 573, Jd. Brasil, São Paulo, SP",
+  "data": "2026-12-20",
+  "tipo": "Celebração da Família",
+  "hora": "10:00",
+  "tema": "Um Sonho de Natal na Fábrica de Brinquedos",
+  "serie": "Chegou o Natal",
+  "serie_base": "Mateus 2.1-12",
+  "texto_base": "Mateus 2.1-12",
+  "pregador": "Sião Kids",
+  "dirigente": "A definir",
+  "youtube_id": "b0kuaX40FPk",
+  "youtube_url": "https://www.youtube.com/watch?v=b0kuaX40FPk",
+  "evento_id": "IBNS_Celebracao_da_Familia_20261220_1000",
+  "holyrics_event_id": "1551896245939202612201000",
+  "ordem": [
+    {
+      "hora": "10:00",
+      "etapa": "Recepção e Telão de Abertura",
+      "min": 5,
+      "tipo": "liturgia",
+      "responsavel": "Multimídia — Bruno Trindade ⏳, Isa santos ⏳",
+      "observacoes": "Letreiro oficial do Musical (natal-2026-01-letreiro-abertura-16x9.png)",
+      "musica": null
+    },
+    {
+      "hora": "10:05",
+      "etapa": "Boas-vindas, Leitura Bíblica e Oração",
+      "min": 5,
+      "tipo": "liturgia",
+      "responsavel": "Direção — A definir",
+      "observacoes": "Mateus 2.1-12",
+      "musica": null
+    },
+    {
+      "hora": "10:10",
+      "etapa": "Dízimos e Ofertas",
+      "min": 5,
+      "tipo": "liturgia",
+      "responsavel": "Direção — A definir",
+      "observacoes": "2Co 9.7",
+      "musica": null
+    },
+    {
+      "hora": "10:15",
+      "etapa": "Louvor — Repertório (Músicas 1 a 4)",
+      "min": 15,
+      "tipo": "musica",
+      "responsavel": "IBNS - Min. Louvor & Adoração (Ministra: Carla Fernanda Soares Araujo ✅)",
+      "observacoes": "4 canções | Musical: Um Sonho de Natal na Fábrica de Brinquedos",
+      "musica": [
+        {
+          "id": "1608253775527",
+          "titulo": "Surgem Anjos Proclamando",
+          "artista": "Os Meireles",
+          "tom": "F",
+          "bpm": null,
+          "video": "https://youtu.be/UNHJOIWFm7M?si=Tml6Q1ldfiI8dEs7",
+          "youtube": "https://youtu.be/UNHJOIWFm7M?si=Tml6Q1ldfiI8dEs7",
+          "letra": "https://www.letras.mus.br/os-meireles/surgem-anjos-proclamando-angels-we-have-heard-on-high/",
+          "cifra": "https://www.cifraclub.com.br/os-meireles/surgem-anjos-proclamando#tabs=false",
+          "audio": "https://open.spotify.com/track/5pNlqLCLOabYZ4loPeomBL?si=g6trOmFbSuiXl1PVXpT8kw",
+          "estrutura": "V1 -> Refrão -> V2 -> Refrão -> V3 -> Refrão -> V4 -> Refrão"
+        },
+        {
+          "id": "1551964312623",
+          "titulo": "Natal (CC 027)",
+          "artista": "Cantor Cristão - 027",
+          "tom": null,
+          "bpm": null,
+          "video": null,
+          "youtube": null,
+          "letra": "https://sites.google.com/site/coletaneacantorcristao/027-natal",
+          "cifra": null,
+          "audio": null,
+          "estrutura": "V1 -> Refrão -> V2 -> Refrão"
+        },
+        {
+          "id": "1703419510264",
+          "titulo": "Natal! Feliz Natal!",
+          "artista": "Os Meireles",
+          "tom": null,
+          "bpm": null,
+          "video": "https://youtu.be/YnmOZiPB860",
+          "youtube": "https://youtu.be/YnmOZiPB860",
+          "letra": null,
+          "cifra": null,
+          "audio": null,
+          "estrutura": "V1 -> Refrão -> V2 -> Refrão -> V3 -> Refrão"
+        },
+        {
+          "id": "1551964312920",
+          "titulo": "Ele é Exaltado",
+          "artista": "Adhemar de Campos",
+          "tom": "E",
+          "bpm": 92,
+          "video": "https://youtu.be/22c5Flzd8Iw",
+          "youtube": "https://youtu.be/22c5Flzd8Iw",
+          "letra": "https://www.vagalume.com.br/ademar-de-campos/ele-e-exaltado.html",
+          "cifra": "https://m.cifraclub.com.br/adhemar-de-campos/ele-exaltado/",
+          "audio": "https://www.deezer.com/track/1557683562",
+          "estrutura": "V1 -> Refrão -> V1 -> Refrão -> Final (3x)"
+        }
+      ]
+    },
+    {
+      "hora": "10:30",
+      "etapa": "Oração pelo Musical e Crianças",
+      "min": 3,
+      "tipo": "oracao",
+      "responsavel": "Direção — A definir",
+      "observacoes": "",
+      "musica": null
+    },
+    {
+      "hora": "10:33",
+      "etapa": "Apresentação Especial — Musical de Natal: Um Sonho de Natal na Fábrica de Brinquedos",
+      "min": 55,
+      "tipo": "especial",
+      "responsavel": "Sião Kids, Elenco e Multimídia",
+      "observacoes": "Resolume Arena + Holyrics NDI; NÃO exibir !OBS-chegou_o_natal_abertura",
+      "musica": null
+    },
+    {
+      "hora": "11:28",
+      "etapa": "Palavra Pastoral / Apelo de Natal",
+      "min": 10,
+      "tipo": "mensagem",
+      "responsavel": "Pastoral — A definir",
+      "observacoes": "",
+      "musica": null
+    },
+    {
+      "hora": "11:38",
+      "etapa": "Avisos da Igreja",
+      "min": 4,
+      "tipo": "aviso",
+      "responsavel": "A definir",
+      "observacoes": "",
+      "musica": null
+    },
+    {
+      "hora": "11:42",
+      "etapa": "Encerramento / Bênção final",
+      "min": 3,
+      "tipo": "bencao",
+      "responsavel": "Pastoral / Direção — A definir",
+      "observacoes": "",
+      "musica": null
+    }
+  ],
+  "escala": [
+    {
+      "funcao": "Direção do Culto",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Recepção",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Segurança",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Ministro de Louvor",
+      "nome": "Carla Fernanda Soares Araujo ✅"
+    },
+    {
+      "funcao": "Vocalista",
+      "nome": "Carla Fernanda Soares Araujo ✅ (Pendentes ⏳: Beatriz, Julia Soares, Maiara, Marcos Roberto Martins de Oliveira)"
+    },
+    {
+      "funcao": "Violão",
+      "nome": "Bruno César de Oliveira ⏳"
+    },
+    {
+      "funcao": "Guitarra",
+      "nome": "Bruno César de Oliveira ⏳"
+    },
+    {
+      "funcao": "Baixo",
+      "nome": "Rodney conde sabio ⏳"
+    },
+    {
+      "funcao": "Bateria",
+      "nome": "César Henrique Matos de Oliveira ⏳"
+    },
+    {
+      "funcao": "Teclado",
+      "nome": "Matheus Moraes ⏳"
+    },
+    {
+      "funcao": "Pregação",
+      "nome": "Sião Kids (Musical de Natal)"
+    },
+    {
+      "funcao": "Avisos",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Encerramento / Bênção",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Mesa de som",
+      "nome": "Bruno Trindade ⏳"
+    },
+    {
+      "funcao": "Multimídia",
+      "nome": "Bruno Trindade ⏳, Isa santos ⏳ (Resolume Arena + Holyrics NDI)"
+    }
+  ]
+}
