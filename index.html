@@ -395,28 +395,85 @@
             <div id="json-import-log" class="hidden p-3 rounded-2xl text-xs font-medium"></div>
           </div>
 
-          <!-- Aba 2: Holyrics Online (Relay Web) -->
-          <div id="integracao-tab-holyrics" class="integracao-tab-content hidden space-y-3 my-3">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Holyrics API Key (Header `api_key`)</label>
-                <div class="relative">
-                  <input type="password" id="holyrics-api-key" placeholder="••••••••••••••••" class="w-full text-xs font-mono p-2.5 pr-10 rounded-xl border border-slate-200 bg-white focus:border-ibns-blue focus:ring-2 focus:ring-sky-100 outline-none">
-                  <button type="button" onclick="togglePasswordVisibility('holyrics-api-key', this)" class="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 transition p-0.5" title="Mostrar/Ocultar API Key">
-                    <svg class="w-4 h-4 eye-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
-                  </button>
+          <!-- Aba 2: Holyrics Online (Configuração na Nuvem) -->
+          <div id="integracao-tab-holyrics" class="integracao-tab-content hidden space-y-4 my-3">
+            <!-- Autenticação ADM da Nuvem (sessão temporária, nunca salva em localStorage) -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-ibns-navy flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-ibns-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <span>Configuração na Nuvem (Multi-dispositivo)</span>
+                  </div>
+                  <p class="text-[11px] text-slate-500 mt-0.5">As chaves ficam protegidas no servidor Supabase. Qualquer celular ou PC reflete as mudanças na hora.</p>
                 </div>
+                <span id="holyrics-cloud-auth-badge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">Bloqueado</span>
               </div>
-              <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">Holyrics Token (Header `token`)</label>
-                <div class="relative">
-                  <input type="password" id="holyrics-token" placeholder="••••••••••••••••" class="w-full text-xs font-mono p-2.5 pr-10 rounded-xl border border-slate-200 bg-white focus:border-ibns-blue focus:ring-2 focus:ring-sky-100 outline-none">
-                  <button type="button" onclick="togglePasswordVisibility('holyrics-token', this)" class="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 transition p-0.5" title="Mostrar/Ocultar Token">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <div class="relative flex-1">
+                  <input type="password" id="holyrics-admin-key" placeholder="Informe a Chave ADM da Nuvem..." autocomplete="off" class="w-full text-xs font-mono p-2.5 pr-10 rounded-xl border border-slate-200 bg-white focus:border-ibns-blue focus:ring-2 focus:ring-sky-100 outline-none" onkeyup="if(event.key==='Enter')desbloquearAdminHolyrics()">
+                  <button type="button" onclick="togglePasswordVisibility('holyrics-admin-key', this)" class="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 transition p-0.5" title="Mostrar/Ocultar Chave ADM">
                     <svg class="w-4 h-4 eye-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                   </button>
                 </div>
+                <button type="button" id="btn-holyrics-admin-unlock" onclick="desbloquearAdminHolyrics()" class="px-4 py-2.5 rounded-xl bg-ibns-navy hover:bg-ibns-blue text-white text-xs font-bold transition active:scale-95 shrink-0">Desbloquear Config</button>
+                <button type="button" id="btn-holyrics-admin-lock" onclick="bloquearAdminHolyrics()" class="hidden px-3 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold transition active:scale-95 shrink-0">Bloquear</button>
               </div>
             </div>
+
+            <!-- Lista de Perfis Sincronizados na Nuvem -->
+            <div id="holyrics-profiles-panel" class="hidden space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">PCs / Perfis Holyrics na Nuvem</h4>
+                <button type="button" onclick="abrirNovoPerfilHolyrics()" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-ibns-blue text-xs font-bold transition active:scale-95">+ Novo Perfil</button>
+              </div>
+              <div id="holyrics-profiles-list" class="space-y-2"></div>
+            </div>
+
+            <!-- Formulário Adicionar / Editar Perfil -->
+            <div id="holyrics-profile-form" class="hidden p-4 rounded-2xl bg-white border border-sky-200/90 shadow-xs space-y-3 text-xs">
+              <div class="flex items-center justify-between">
+                <h5 id="holyrics-profile-form-title" class="text-xs font-bold text-ibns-navy">Editar Perfil Holyrics</h5>
+                <button type="button" onclick="cancelarEdicaoPerfilHolyrics()" class="text-[11px] font-semibold text-slate-500 hover:text-slate-800">Cancelar</button>
+              </div>
+              <input type="hidden" id="holyrics-profile-id" value="">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="md:col-span-2">
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Nome do PC / Perfil</label>
+                  <input type="text" id="holyrics-profile-label" placeholder="Ex: Oficial Igreja" maxlength="80" class="w-full text-xs p-2.5 rounded-xl border border-slate-200 bg-white focus:border-ibns-blue focus:ring-2 focus:ring-sky-100 outline-none">
+                </div>
+                <label class="flex items-center gap-2 pt-5 cursor-pointer select-none">
+                  <input type="checkbox" id="holyrics-profile-enabled" checked class="w-4 h-4 rounded accent-ibns-blue">
+                  <span class="text-xs font-semibold text-slate-700">Perfil ativo no failover</span>
+                </label>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Holyrics API Key (Header `api_key`)</label>
+                  <div class="relative">
+                    <input type="password" id="holyrics-api-key" placeholder="Deixe vazio para manter a chave salva" autocomplete="off" class="w-full text-xs font-mono p-2.5 pr-10 rounded-xl border border-slate-200 bg-white focus:border-ibns-blue focus:ring-2 focus:ring-sky-100 outline-none">
+                    <button type="button" onclick="togglePasswordVisibility('holyrics-api-key', this)" class="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 transition p-0.5" title="Mostrar/Ocultar API Key">
+                      <svg class="w-4 h-4 eye-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    </button>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Holyrics Token (Header `token`)</label>
+                  <div class="relative">
+                    <input type="password" id="holyrics-token" placeholder="Deixe vazio para manter o token salvo" autocomplete="off" class="w-full text-xs font-mono p-2.5 pr-10 rounded-xl border border-slate-200 bg-white focus:border-ibns-blue focus:ring-2 focus:ring-sky-100 outline-none">
+                    <button type="button" onclick="togglePasswordVisibility('holyrics-token', this)" class="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600 transition p-0.5" title="Mostrar/Ocultar Token">
+                      <svg class="w-4 h-4 eye-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button type="button" id="btn-save-holyrics-profile" onclick="salvarPerfilHolyricsNuvem()" class="px-4 py-2 rounded-xl bg-ibns-navy hover:bg-ibns-blue text-white text-xs font-bold transition active:scale-95">Salvar na Nuvem &amp; Testar</button>
+                <button type="button" onclick="cancelarEdicaoPerfilHolyrics()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">Cancelar</button>
+              </div>
+            </div>
+
+            <!-- Ações rápidas -->
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
               <button onclick="testarConexaoHolyrics()" id="btn-testar-holyrics" class="px-4 py-2.5 rounded-xl bg-ibns-navy hover:bg-ibns-blue text-white text-xs font-bold transition active:scale-95 flex items-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
@@ -426,11 +483,34 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
                 Puxar Repertório da Playlist Ativa
               </button>
+              <button onclick="enviarOrdemAcaoDeGracasHolyrics()" id="btn-enviar-acao-gracas-holyrics" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-xs font-bold transition active:scale-95 flex items-center gap-2 shadow-sm">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                <span>Enviar Ordem de Ação de Graças ao Holyrics</span>
+              </button>
+            </div>
+
+            <!-- Rotação opcional da Chave ADM -->
+            <details id="holyrics-admin-rotate-box" class="hidden p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs">
+              <summary class="font-semibold text-slate-700 cursor-pointer select-none">Rotacionar Chave ADM da Nuvem</summary>
+              <div class="flex flex-col sm:flex-row gap-2 mt-2.5">
+                <input type="password" id="holyrics-new-admin-key" placeholder="Nova chave ADM (mín. 12 caracteres)" autocomplete="off" class="flex-1 text-xs font-mono p-2 rounded-xl border border-slate-200 bg-white outline-none focus:border-ibns-blue">
+                <button type="button" onclick="rotacionarChaveAdmHolyrics()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition active:scale-95 shrink-0">Atualizar Chave</button>
+              </div>
+            </details>
+
+            <div class="p-3.5 bg-sky-50/90 rounded-2xl border border-sky-200/80 text-xs text-slate-700 space-y-1.5 my-2">
+              <div class="font-bold text-ibns-navy flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-ibns-blue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                <span>Como funciona a sincronização entre dispositivos:</span>
+              </div>
+              <p class="text-slate-600 leading-relaxed">
+                O <strong>telão ao vivo</strong> e a <strong>playlist</strong> funcionam automaticamente em qualquer celular ou computador sem precisar digitar nenhuma chave. Para <strong>alterar chaves</strong> ou <strong>enviar ordens ao Holyrics</strong>, desbloqueie acima com a Chave ADM da Nuvem.
+              </p>
             </div>
             <div id="holyrics-status-card" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
               <div class="flex items-center gap-2 font-semibold text-slate-700">
                 <span id="holyrics-status-indicator" class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                <span id="holyrics-status-msg">Holyrics Relay ativo e configurado com plano Advanced.</span>
+                <span id="holyrics-status-msg">Holyrics Relay na Nuvem ativo com Failover Automático.</span>
               </div>
               <div id="holyrics-live-preview" class="hidden mt-2 pt-2 border-t border-slate-200/60 font-mono text-[11px] text-slate-600"></div>
             </div>
@@ -560,13 +640,17 @@
           </div>
 
           <!-- Botões de Ação do Formulário -->
-          <div id="event-actions" class="flex items-center justify-end gap-3 pt-5 border-t border-slate-100">
-            <button onclick="cancelarEdicao()" class="px-5 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs sm:text-sm font-semibold transition">
+          <div id="event-actions" class="flex flex-wrap items-center justify-end gap-3 pt-5 border-t border-slate-100">
+            <button type="button" onclick="cancelarEdicao()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs sm:text-sm font-semibold transition">
               Cancelar
             </button>
-            <button onclick="salvarEvento()" class="px-6 py-2.5 rounded-xl bg-ibns-blue hover:bg-ibns-navy text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition active:scale-95 flex items-center gap-2">
+            <button type="button" onclick="salvarEvento()" class="px-5 py-2.5 rounded-xl bg-ibns-blue hover:bg-ibns-navy text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition active:scale-95 flex items-center gap-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-              Salvar Evento
+              <span>Salvar Evento</span>
+            </button>
+            <button type="button" id="btn-salvar-enviar-holyrics" onclick="salvarEEnviarHolyrics()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-xs sm:text-sm font-bold shadow-md hover:shadow-lg transition active:scale-95 flex items-center gap-2" title="Salva o evento e cria/atualiza a ordem completa no telão do Holyrics">
+              <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+              <span>Salvar & Enviar ao Holyrics</span>
             </button>
           </div>
         </div>
@@ -579,14 +663,20 @@
               <p class="text-xs text-slate-500">Histórico e próximos cultos sincronizados no sistema</p>
             </div>
             <div class="flex flex-wrap items-center gap-2.5">
+              <select id="filter-ano" class="text-xs font-semibold p-2.5 rounded-xl border border-slate-200 bg-white focus:border-ibns-blue outline-none" onchange="renderEventosList()">
+                <option value="">Todos os Anos</option>
+                <option value="2025">2025</option>
+                <option value="2026" selected>2026</option>
+                <option value="2027">2027</option>
+              </select>
               <select id="filter-mes" class="text-xs font-semibold p-2.5 rounded-xl border border-slate-200 bg-white focus:border-ibns-blue outline-none" onchange="renderEventosList()">
                 <option value="">Todos os Meses</option>
-                <option value="01">Janeiro</option><option value="02">Fevereiro</option><option value="03">Março</option>
-                <option value="04">Abril</option><option value="05">Maio</option><option value="06">Junho</option>
-                <option value="07">Julho</option><option value="08">Agosto</option><option value="09">Setembro</option>
-                <option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
+                <option value="01">Jan (JAN)</option><option value="02">Fev (FEV)</option><option value="03">Mar (MAR)</option>
+                <option value="04">Abr (ABR)</option><option value="05">Mai (MAI)</option><option value="06">Jun (JUN)</option>
+                <option value="07">Jul (JUL)</option><option value="08">Ago (AGO)</option><option value="09">Set (SET)</option>
+                <option value="10">Out (OUT)</option><option value="11">Nov (NOV)</option><option value="12">Dez (DEZ)</option>
               </select>
-              <input type="text" id="filter-busca" placeholder="Buscar evento ou pregador..." class="text-xs p-2.5 rounded-xl border border-slate-200 bg-white focus:border-ibns-blue outline-none w-48 sm:w-56" oninput="renderEventosList()">
+              <input type="text" id="filter-busca" placeholder="Buscar evento ou pregador..." class="text-xs p-2.5 rounded-xl border border-slate-200 bg-white focus:border-ibns-blue outline-none w-44 sm:w-52" oninput="renderEventosList()">
             </div>
           </div>
 
@@ -891,26 +981,26 @@
         "pregador": "Pr. Fábio Félix",
         "dirigente": "Presidência IBNS",
         "ordem": [
-          { "etapa": "Abertura — Cântico: Gratidão (Gratitude)", "min": 5, "tipo": "musica", "responsavel": "Ministério de Louvor", "musica": { "titulo": "Gratidão (Gratitude)", "artista": "Bruna Olly", "tom": "D", "bpm": 70, "youtube": "https://www.youtube.com/watch?v=WLM7GbpHj8U", "cifra": "https://www.cifraclub.com.br/bruna-olly/gratidao/" } },
+          { "etapa": "Abertura — Cântico: Gratidão (Gratitude)", "min": 5, "tipo": "musica", "responsavel": "Ministério de Louvor", "musica": { "titulo": "Gratidão (Gratitude) (Ao Vivo)", "artista": "Bruna Olly", "tom": "E", "bpm": 70, "youtube": "https://www.youtube.com/watch?v=WLM7GbpHj8U", "cifra": "https://www.cifraclub.com.br/bruna-olly/gratidao/" } },
           { "etapa": "Recitar o Tema, Leitura Bíblica (Sl 116.1-2) e Oração", "min": 5, "tipo": "liturgia", "responsavel": "Pr. Fábio Félix", "musica": null },
-          { "etapa": "Cânticos Congregacionais — Pout-Pourri de Gratidão", "min": 15, "tipo": "musica", "responsavel": "Ministério de Louvor & Congregação", "musica": { "titulo": "Pout-pourri: Senhor Meu Deus / Firme nas Promessas / Maravilhosa Graça / Cristo Já Ressuscitou / Mas Eu Sei em Quem Tenho Crido", "artista": "Hinário Tradicional", "tom": "G", "bpm": 80, "youtube": "https://www.youtube.com/live/T3bIf4DcLfA?si=hPSqtjnpeEXEj1x0", "cifra": "" } },
+          { "etapa": "Cânticos Congregacionais — Pout-Pourri Hinos", "min": 15, "tipo": "musica", "responsavel": "Ministério de Louvor & Congregação", "musica": { "titulo": "Pout-Pourri Hinos: Grandioso És Tu / Firme Nas Promessas / Maravilhosa Graça / Mas Eu Sei Em Quem Tenho Crido", "artista": "Hinário Tradicional", "tom": "G", "bpm": 80, "youtube": "https://www.youtube.com/live/T3bIf4DcLfA?si=hPSqtjnpeEXEj1x0", "cifra": "" } },
           { "etapa": "Texto 1: Deus ouviu o clamor e libertou Israel (Êx 2:23-25; 3:7-8; 15:1-2)", "min": 7, "tipo": "liturgia", "responsavel": "Dirigente & Congregação", "musica": null },
-          { "etapa": "Testemunho 1 & Cântico de Ação de Graças", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": { "titulo": "Mil Motivos", "artista": "Raquel Novaes e Fernandinho", "tom": "E", "bpm": 74, "youtube": "https://www.youtube.com/watch?v=IhQlArzkCLU", "cifra": "" } },
+          { "etapa": "Testemunho 1 & Cântico de Ação de Graças — Grato Sou", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": { "titulo": "Grato Sou (Ao Vivo)", "artista": "O Canto das Igrejas", "tom": "D", "bpm": 0, "youtube": "", "cifra": "" } },
           { "etapa": "Texto 2: Deus respondeu a oração de Ana (1Sm 1:9-20; 2:1-10)", "min": 7, "tipo": "liturgia", "responsavel": "Dirigente & Congregação", "musica": null },
-          { "etapa": "Testemunho 2 & Cântico de Ação de Graças", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": { "titulo": "Oração", "artista": "Ministério de Louvor", "tom": "A", "bpm": 68, "youtube": "https://www.youtube.com/watch?v=0EJcJqicgrg", "cifra": "" } },
+          { "etapa": "Testemunho 2 & Cântico de Ação de Graças — Bênçãos Que Não Têm Fim", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": { "titulo": "Bênçãos Que Não Têm Fim (Counting My Blessings)", "artista": "Isadora Pompeo", "tom": "C#", "bpm": 0, "youtube": "", "cifra": "" } },
           { "etapa": "Texto 3: Deus libertou Pedro da prisão (At 12:1-17)", "min": 7, "tipo": "liturgia", "responsavel": "Dirigente & Congregação", "musica": null },
-          { "etapa": "Testemunho 3 & Cântico de Ação de Graças", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": null },
+          { "etapa": "Testemunho 3 & Cântico de Ação de Graças — Um Novo Dia", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": { "titulo": "Um Novo Dia", "artista": "Get Worship", "tom": "F#", "bpm": 0, "youtube": "", "cifra": "" } },
           { "etapa": "Texto 4: Deus transformou o luto em alegria (Sl 30:1-12)", "min": 7, "tipo": "liturgia", "responsavel": "Dirigente & Congregação", "musica": null },
-          { "etapa": "Testemunho 4 & Cântico de Ação de Graças", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": null },
+          { "etapa": "Testemunho 4 & Cântico de Ação de Graças — O Amor de Deus (Logo Eu)", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": { "titulo": "O Amor de Deus (Logo Eu) (Ao Vivo)", "artista": "Rachel Novaes", "tom": "A", "bpm": 0, "youtube": "", "cifra": "" } },
           { "etapa": "Texto 5: Deus salvou Jonas e restaurou sua vida (Jn 2:1-10)", "min": 7, "tipo": "liturgia", "responsavel": "Dirigente & Congregação", "musica": null },
-          { "etapa": "Testemunho 5 & Cântico de Ação de Graças", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": null },
+          { "etapa": "Testemunho 5 & Cântico de Ação de Graças — Maravilhosa Graça", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": { "titulo": "Maravilhosa Graça", "artista": "Drops INA", "tom": "A", "bpm": 0, "youtube": "", "cifra": "" } },
           { "etapa": "Texto 6: Cura da lepra recebida com gratidão (Lc 17:11-19)", "min": 7, "tipo": "liturgia", "responsavel": "Dirigente & Congregação", "musica": null },
-          { "etapa": "Testemunho 6 & Cântico de Ação de Graças", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": null },
+          { "etapa": "Testemunho 6 & Cântico de Ação de Graças — Mil Motivos", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": { "titulo": "Mil Motivos (Ao Vivo)", "artista": "Rachel Novaes", "tom": "F", "bpm": 74, "youtube": "https://www.youtube.com/watch?v=IhQlArzkCLU", "cifra": "" } },
           { "etapa": "Texto 7: Deus ouviu a voz e livrou da morte (Sl 116:1-14)", "min": 7, "tipo": "liturgia", "responsavel": "Dirigente & Congregação", "musica": null },
-          { "etapa": "Testemunho 7 & Cântico de Ação de Graças", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": null },
+          { "etapa": "Testemunho 7 & Cântico de Ação de Graças — É de Coração", "min": 6, "tipo": "especial", "responsavel": "Membro Convocado", "musica": { "titulo": "É de Coração (feat. Gerson Borges) (Listen To Our Hearts)", "artista": "Paulo César Baruk", "tom": "E", "bpm": 0, "youtube": "", "cifra": "" } },
           { "etapa": "Reflexão da Palavra de Deus", "min": 25, "tipo": "mensagem", "responsavel": "Pr. Fábio Félix", "musica": null },
-          { "etapa": "Agradecimentos, Cântico Final e Bênção Apostólica", "min": 7, "tipo": "bencao", "responsavel": "Pastoral & Liderança", "musica": null },
-          { "etapa": "Jantar de Ação de Graças & Comunhão", "min": 60, "tipo": "especial", "responsavel": "Toda a Igreja", "musica": null }
+          { "etapa": "Agradecimentos, Cântico Final e Bênção Apostólica — Até Outra Vez (Bênção)", "min": 7, "tipo": "bencao", "responsavel": "Pastoral & Liderança", "musica": { "titulo": "Até Outra Vez (Bênção)", "artista": "Projeto Sola", "tom": "D", "bpm": 0, "youtube": "", "cifra": "" } },
+          { "etapa": "Jantar de Ação de Graças & Comunhão — Agradeço", "min": 60, "tipo": "especial", "responsavel": "Toda a Igreja", "musica": { "titulo": "Agradeço (Ao Vivo)", "artista": "Paulo César Baruk", "tom": "A", "bpm": 0, "youtube": "", "cifra": "" } }
         ],
         "escala": [
           { "funcao": "Pregador / Reflexão", "nome": "Pr. Fábio Félix" },
@@ -925,8 +1015,19 @@
     window.CULTO_ACAO_DE_GRACAS_DATA = CULTO_ACAO_DE_GRACAS_DATA;
 
     // ======== ESTADO GLOBAL ========
-    const DEFAULT_HOLYRICS_API_KEY = 'HXHSJKJuL5hDxHoxCYOnuUmtW1sqSLONOPWFDaaj6nbJqJPfAcIN8Q3KMRgiu8Lc';
-    const DEFAULT_HOLYRICS_TOKEN = '92UDttLU8196OFX5';
+    // Credenciais do Holyrics ficam exclusivamente no servidor (Supabase Orbit / holyrics-relay v2).
+    const HOLYRICS_RELAY_URL = 'https://ubfpofubcgzdotbyzjaz.supabase.co/functions/v1/holyrics-relay';
+    const HOLYRICS_PUBLIC_ACTIONS = new Set([
+      'GetCurrentPresentation',
+      'GetLyricsPlaylist',
+      'GetMediaPlaylist',
+      'GetSlideDescriptions',
+      'GetCurrentSchedule',
+      'GetSchedules'
+    ]);
+    window.holyricsActiveProfile = null;
+    window.holyricsProfiles = [];
+    window.holyricsLastError = null;
     let holyricsPollingTimer = null;
     window.holyricsCurrentText = '';
     window.holyricsExpanded = false;
@@ -936,6 +1037,12 @@
     const SENHA = '0573';
     let eventos = [];
     let checklist = {};
+
+    // Limpa eventuais chaves legadas gravadas em localStorage por versões anteriores
+    try {
+      localStorage.removeItem('ibns_holyrics_api_key');
+      localStorage.removeItem('ibns_holyrics_token');
+    } catch (_) {}
 
     Object.defineProperty(window, 'eventos', {
       get() { return eventos; },
@@ -1293,6 +1400,7 @@
             <input type="number" placeholder="BPM" value="${item.musica?.bpm || ''}" class="w-16 px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs outline-none" onchange="if(!ordemItems[${i}].musica) ordemItems[${i}].musica={}; ordemItems[${i}].musica.bpm=parseInt(this.value)||0;">
             <input type="text" placeholder="Link YouTube (ensaio)" value="${esc(item.musica?.youtube || '')}" class="flex-1 min-w-[150px] px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs outline-none" onchange="if(!ordemItems[${i}].musica) ordemItems[${i}].musica={}; ordemItems[${i}].musica.youtube=this.value;">
             <input type="text" placeholder="Link Cifra" value="${esc(item.musica?.cifra || '')}" class="flex-1 min-w-[140px] px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs outline-none" onchange="if(!ordemItems[${i}].musica) ordemItems[${i}].musica={}; ordemItems[${i}].musica.cifra=this.value;">
+            <input type="text" placeholder="Voltas / Estrutura (ex: V1 (2x) -> Refrão -> Ponte (2x) -> Final)" value="${esc(item.musica?.estrutura || '')}" class="w-full px-2 py-1 bg-slate-50 border border-slate-200 rounded-lg text-xs outline-none" onchange="if(!ordemItems[${i}].musica) ordemItems[${i}].musica={}; ordemItems[${i}].musica.estrutura=this.value;">
           </div>
           ` : ''}
         </div>
@@ -1344,7 +1452,7 @@
     }
 
     // Salvar e Editar Evento
-    function salvarEvento() {
+    function salvarEvento(retornarIndex = false) {
       const data = document.getElementById('f-data').value;
       const hora = document.getElementById('f-hora').value || '10:00';
       const tipo = document.getElementById('f-tipo').value;
@@ -1355,7 +1463,7 @@
 
       if (!data) {
         showToast('Informe a data do evento.', 'error');
-        return;
+        return false;
       }
 
       const form = document.getElementById('event-form');
@@ -1385,8 +1493,10 @@
         escala: escalaItems.filter(x => x.funcao || x.nome)
       };
 
+      let savedIndex = -1;
       if (editIndex !== undefined && editIndex !== '') {
-        window.eventos[parseInt(editIndex)] = eventoObj;
+        savedIndex = parseInt(editIndex);
+        window.eventos[savedIndex] = eventoObj;
       } else {
         window.eventos.push(eventoObj);
       }
@@ -1402,6 +1512,32 @@
       window.dataSelecionada = data;
       window.selectedEventoId = eventoObj.evento_id;
       renderCulto();
+
+      if (retornarIndex) {
+        return window.eventos.findIndex(e => e.evento_id === eventoObj.evento_id);
+      }
+      return true;
+    }
+
+    async function salvarEEnviarHolyrics() {
+      const btn = document.getElementById('btn-salvar-enviar-holyrics');
+      const prevHtml = btn ? btn.innerHTML : '';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<svg class="w-4 h-4 animate-spin shrink-0" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Salvando & Enviando...`;
+      }
+
+      try {
+        const idx = salvarEvento(true);
+        if (idx !== -1 && idx !== false && idx !== null && idx !== undefined) {
+          await enviarEventoParaHolyrics(idx, true);
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = prevHtml;
+        }
+      }
     }
 
     function editarEvento(i) {
@@ -1459,6 +1595,7 @@
       const list = document.getElementById('eventos-lista');
       if (!list) return;
 
+      const anoFilter = document.getElementById('filter-ano') ? document.getElementById('filter-ano').value : '';
       const mesFilter = document.getElementById('filter-mes') ? document.getElementById('filter-mes').value : '';
       const _fbEl = document.getElementById('filter-busca'); const buscaFilter = (_fbEl && _fbEl.value) ? _fbEl.value.toLowerCase().trim() : '';
 
@@ -1467,6 +1604,9 @@
 
       let filtered = (window.eventos || []).map((e, idx) => ({ ...e, originalIndex: idx }));
 
+      if (anoFilter) {
+        filtered = filtered.filter(e => e.data && e.data.split('-')[0] === anoFilter);
+      }
       if (mesFilter) {
         filtered = filtered.filter(e => e.data && e.data.split('-')[1] === mesFilter);
       }
@@ -1487,9 +1627,9 @@
       list.innerHTML = filtered.map(ev => `
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-white rounded-2xl border border-slate-200/90 shadow-sm transition hover:border-sky-300">
           <div class="flex items-center gap-3">
-            <div class="w-11 h-11 rounded-2xl bg-sky-50 text-ibns-navy flex flex-col items-center justify-center font-bold shrink-0 border border-sky-100">
-              <span class="text-[10px] uppercase tracking-wider text-ibns-blue leading-none">${ev.data ? ev.data.split('-')[1] : '--'}</span>
-              <span class="text-sm leading-none mt-0.5 tabular">${ev.data ? ev.data.split('-')[2] : '--'}</span>
+            <div class="w-12 h-12 rounded-2xl bg-sky-50 text-ibns-navy flex flex-col items-center justify-center shrink-0 border border-sky-100 shadow-xs">
+              <span class="text-[9px] uppercase tracking-wider text-ibns-blue font-extrabold leading-none">${ev.data ? getMesAbreviado(ev.data.split('-')[1]) : '--'}</span>
+              <span class="text-sm leading-none mt-1 tabular font-extrabold text-ibns-navy">${ev.data ? ev.data.split('-')[2] : '--'}</span>
             </div>
             <div>
               <div class="flex items-center gap-2">
@@ -1500,12 +1640,16 @@
               ${ev.pregador ? `<p class="text-xs text-slate-500 font-medium">Pregador: ${esc(ev.pregador)}</p>` : ''}
             </div>
           </div>
-          <div class="flex items-center gap-2 self-end sm:self-center">
-            <button onclick="editarEvento(${ev.originalIndex})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-50 hover:text-ibns-blue text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+          <div class="flex items-center gap-2 self-end sm:self-center flex-wrap">
+            <button onclick="enviarEventoParaHolyrics(${ev.originalIndex})" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold transition flex items-center gap-1.5 active:scale-95" title="Criar ou atualizar a ordem deste culto no telão do Holyrics">
+              <svg class="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+              <span>Enviar p/ Holyrics</span>
+            </button>
+            <button onclick="editarEvento(${ev.originalIndex})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-sky-50 hover:text-ibns-blue text-slate-700 text-xs font-semibold transition flex items-center gap-1.5 active:scale-95">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
               Editar
             </button>
-            <button onclick="deletarEvento(${ev.originalIndex})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5">
+            <button onclick="deletarEvento(${ev.originalIndex})" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-600 text-slate-700 text-xs font-semibold transition flex items-center gap-1.5 active:scale-95">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
               Excluir
             </button>
@@ -1650,7 +1794,7 @@
         </div>
 
         <!-- WIDGET HOLYRICS AO VIVO (VISIBILIDADE GLOBAL PARA TODOS OS USUÁRIOS) -->
-        <div id="holyrics-live-widget" class="${(window.holyricsCurrentPresentation && window.holyricsCurrentPresentation.active) ? 'block' : 'hidden'} overflow-hidden rounded-3xl bg-gradient-to-r from-sky-50 via-white to-sky-50/80 p-4 sm:p-5 border border-sky-200/90 shadow-apple-card transition-all duration-300 mb-6">
+        <div id="holyrics-live-widget" class="${((window.holyricsCurrentPresentation && window.holyricsCurrentPresentation.active) || (window.visaoEquipeAtiva && window.holyricsCurrentPresentation && window.holyricsCurrentPresentation.offline)) ? 'block' : 'hidden'} overflow-hidden rounded-3xl bg-gradient-to-r from-sky-50 via-white to-sky-50/80 p-4 sm:p-5 border border-sky-200/90 shadow-apple-card transition-all duration-300 mb-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start sm:items-center gap-3 min-w-0 flex-1">
               <span class="flex h-3.5 w-3.5 relative shrink-0 mt-0.5 sm:mt-0">
@@ -1709,6 +1853,10 @@
               <button id="btn-visao-equipe" onclick="toggleVisaoEquipe()" class="px-3.5 py-1.5 rounded-xl border ${window.visaoEquipeAtiva ? 'border-ibns-blue bg-ibns-blue text-white shadow-sm' : 'border-sky-200 bg-sky-50/70 hover:bg-sky-100 text-ibns-blue'} text-xs font-semibold transition active:scale-95 flex items-center gap-1.5" title="Alternar entre visão pública e equipe">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
                 <span>${window.visaoEquipeAtiva ? 'Visão Pública' : 'Visão da Equipe'}</span>
+              </button>
+              <button onclick="enviarCultoAtivoParaHolyrics()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-xs font-bold transition active:scale-95 flex items-center gap-1.5 shadow-xs" title="Enviar ordem litúrgica deste culto para o Telão do Holyrics">
+                <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path></svg>
+                <span>Enviar p/ Telão Holyrics</span>
               </button>
               ${window.visaoEquipeAtiva ? `
               <button onclick="toggleReorder()" class="px-3.5 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition active:scale-95 flex items-center gap-1.5">
@@ -1848,6 +1996,7 @@
               ${item.musica.bpm ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-medium text-[11px] tabular">⏱️ ${item.musica.bpm} BPM</span>` : ''}
               ${item.musica.youtube ? `<a href="${esc(item.musica.youtube)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-md bg-red-50 text-red-600 font-semibold text-[11px] hover:bg-red-100 flex items-center gap-1 transition">▶️ Ensaio (YouTube)</a>` : ''}
               ${item.musica.cifra ? `<a href="${esc(item.musica.cifra)}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-semibold text-[11px] hover:bg-emerald-100 flex items-center gap-1 transition">🎸 Cifra</a>` : ''}
+              ${item.musica.estrutura ? `<div class="w-full mt-1 px-2.5 py-1.5 rounded-xl bg-amber-50/90 border border-amber-200/80 text-amber-900 text-[11px] font-medium leading-snug"><span class="font-bold uppercase tracking-wide text-[10px] text-amber-700 mr-1.5">Ordem / Voltas:</span>${esc(item.musica.estrutura)}</div>` : ''}
             </div>
             ` : ''}
           </div>
@@ -2018,90 +2167,121 @@
     function updateSheetsStatus(type, msg) {}
     async function saveAndLoadSheets() {}
 
-    function getHolyricsConfig() {
-      let apiKey = localStorage.getItem('ibns_holyrics_api_key');
-      let token = localStorage.getItem('ibns_holyrics_token');
-      if (!apiKey) {
-        apiKey = DEFAULT_HOLYRICS_API_KEY;
-        localStorage.setItem('ibns_holyrics_api_key', apiKey);
+    // Configuração do Holyrics centralizada na nuvem (zero chaves no navegador)
+    function getHolyricsAdminKey() {
+      try {
+        return (typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('ibns_holyrics_admin_key') : '') || '';
+      } catch (_) {
+        return '';
       }
-      if (!token) {
-        token = DEFAULT_HOLYRICS_TOKEN;
-        localStorage.setItem('ibns_holyrics_token', token);
-      }
-      return { apiKey, token };
     }
 
-    async function holyricsRequest(action, payload = {}, type = 'request') {
-      const { apiKey, token } = getHolyricsConfig();
-      if (!apiKey || !token) return { status: 'error', error: 'Chaves não configuradas', ok: false };
-
-      const headers = {
-        'Content-Type': 'application/json',
-        'api_key': apiKey,
-        'token': token
-      };
-      const body = JSON.stringify(payload || {});
-
-      // Endpoints: Oficial documentado (https://github.com/holyrics/API-Server)
-      // + Supabase Edge Function Relay IBNS para contornar bloqueio de CORS no navegador
-      const isBrowser = typeof window !== 'undefined' && window.location && window.location.protocol && window.location.protocol.startsWith('http');
-      const directUrl = `https://api.holyrics.com.br/${type}/${action}?token=${encodeURIComponent(token)}`;
-      const relayUrl = `https://ubfpofubcgzdotbyzjaz.supabase.co/functions/v1/holyrics-relay?action=${encodeURIComponent(action)}&type=${encodeURIComponent(type)}`;
-
-      const urls = isBrowser ? [relayUrl, directUrl] : [directUrl, relayUrl];
-
-      let lastError = 'Falha ao conectar ao servidor Holyrics.';
-      for (const url of urls) {
-        try {
-          const res = await fetch(url, {
-            method: 'POST',
-            headers: headers,
-            body: body
-          });
-          const json = await res.json();
-
-          // Erro de envio retornado pelo Holyrics Relay (ex: device_disconnected, invalid_api_key)
-          if (json.status === 'error') {
-            const errObj = json.error;
-            const msg = (typeof errObj === 'object' && errObj) ? (errObj.message || errObj.key) : (errObj || 'Erro na API Holyrics');
-            if (errObj && errObj.key === 'device_disconnected') {
-              return { status: 'error', error: 'Computador do Holyrics está desconectado ou aplicativo fechado.', key: 'device_disconnected', ok: false };
-            }
-            if (errObj && errObj.key === 'invalid_api_key') {
-              return { status: 'error', error: 'API Key do Holyrics inválida.', key: 'invalid_api_key', ok: false };
-            }
-            return { status: 'error', error: msg, ok: false };
-          }
-
-          // Timeout aguardando resposta do computador
-          if (json.response_status === 'timeout') {
-            return { status: 'error', error: 'Tempo esgotado aguardando o Holyrics responder.', key: 'timeout', ok: false };
-          }
-
-          // Erro na resposta do Holyrics (ex: invalid token)
-          if (json.response && json.response.status === 'error') {
-            return { status: 'error', error: json.response.error || 'Token inválido ou sem permissão.', ok: false };
-          }
-
-          // Sucesso
-          if (json.status === 'ok') {
-            const data = (json.response && json.response.data) ? json.response.data : (json.data || json.response || {});
-            return {
-              status: 'ok',
-              response_status: json.response_status || 'ok',
-              response: json.response || { status: 'ok', data: data },
-              data: data,
-              ok: true
-            };
-          }
-        } catch (err) {
-          lastError = err.message || 'Erro de rede ao comunicar com Holyrics';
-          console.warn(`[Holyrics API] Falha na chamada ${url}:`, err);
+    function setHolyricsAdminKey(val) {
+      try {
+        if (typeof sessionStorage !== 'undefined') {
+          if (val) sessionStorage.setItem('ibns_holyrics_admin_key', String(val).trim());
+          else sessionStorage.removeItem('ibns_holyrics_admin_key');
         }
+      } catch (_) {}
+    }
+
+    function getHolyricsConfig() {
+      return {
+        cloudManaged: true,
+        relayUrl: HOLYRICS_RELAY_URL,
+        adminUnlocked: Boolean(getHolyricsAdminKey()),
+        profiles: Array.isArray(window.holyricsProfiles) ? window.holyricsProfiles : []
+      };
+    }
+
+    async function holyricsAdminConfigRequest(method = 'GET', payload = null) {
+      const adminKey = getHolyricsAdminKey();
+      if (!adminKey) {
+        return { status: 'error', error: 'Desbloqueie a Chave ADM da Nuvem primeiro.', ok: false, unauthorized: true };
+      }
+      try {
+        const opts = {
+          method,
+          headers: {
+            'Content-Type': 'application/json',
+            'X-IBNS-Admin-Key': adminKey
+          }
+        };
+        if (method === 'POST' && payload) opts.body = JSON.stringify(payload);
+        const res = await fetch(`${HOLYRICS_RELAY_URL}?mode=admin-config`, opts);
+        const json = await res.json();
+        if (res.status === 401 || res.status === 429) {
+          if (res.status === 401) setHolyricsAdminKey('');
+          return { status: 'error', error: json.error || 'Chave ADM inválida.', ok: false, unauthorized: res.status === 401 };
+        }
+        if (json.status === 'ok') return { ...json, ok: true };
+        return { status: 'error', error: json.error || 'Falha ao acessar configuração na nuvem.', ok: false };
+      } catch (err) {
+        return { status: 'error', error: err.message || 'Erro de rede ao acessar configuração na nuvem.', ok: false };
+      }
+    }
+
+    async function holyricsRequest(action, payload = {}, type = 'request', opts = {}) {
+      const isPublicRead = type === 'request' && HOLYRICS_PUBLIC_ACTIONS.has(action) && !opts.profileId;
+      const headers = { 'Content-Type': 'application/json' };
+      if (!isPublicRead) {
+        const adminKey = getHolyricsAdminKey();
+        if (!adminKey) {
+          return {
+            status: 'error',
+            key: 'admin_locked',
+            error: 'Desbloqueie a Chave ADM na aba Holyrics Online para executar comandos ou alterações.',
+            ok: false
+          };
+        }
+        headers['X-IBNS-Admin-Key'] = adminKey;
       }
 
-      return { status: 'error', error: lastError, ok: false };
+      const qs = new URLSearchParams({ action, type });
+      if (opts.profileId) qs.set('profile_id', opts.profileId);
+
+      try {
+        const res = await fetch(`${HOLYRICS_RELAY_URL}?${qs.toString()}`, {
+          method: 'POST',
+          headers,
+          body: JSON.stringify(payload || {})
+        });
+        const json = await res.json();
+
+        if (res.status === 401) {
+          setHolyricsAdminKey('');
+          atualizarUiAuthHolyrics(false);
+          return { status: 'error', key: 'unauthorized', error: json.error || 'Chave ADM inválida.', ok: false };
+        }
+
+        if (json.status === 'ok') {
+          const data = (json.response && 'data' in json.response) ? json.response.data : (json.data ?? json.response ?? {});
+          window.holyricsActiveProfile = json.activeProfile ? { label: json.activeProfile, id: json.activeProfileId || '' } : null;
+          window.holyricsLastError = null;
+          return {
+            status: 'ok',
+            response_status: json.response_status || 'ok',
+            response: json.response || { status: 'ok', data },
+            data,
+            activeProfile: json.activeProfile || '',
+            activeProfileId: json.activeProfileId || '',
+            cached: Boolean(json.cached),
+            ok: true
+          };
+        }
+
+        window.holyricsLastError = json.error || 'Todos os PCs do Holyrics estão offline.';
+        return {
+          status: 'error',
+          key: json.key || 'error',
+          error: json.error || 'Falha ao comunicar com Holyrics Relay.',
+          attempts: json.attempts || [],
+          ok: false
+        };
+      } catch (err) {
+        window.holyricsLastError = err.message || 'Erro de rede ao comunicar com Holyrics Relay.';
+        return { status: 'error', key: 'network_error', error: window.holyricsLastError, ok: false };
+      }
     }
 
     // Auxiliar para alternar visibilidade de credenciais (Mostrar/Ocultar com ***)
@@ -2117,18 +2297,239 @@
       }
     }
 
+    function atualizarUiAuthHolyrics(unlocked) {
+      const badge = document.getElementById('holyrics-cloud-auth-badge');
+      const unlockBtn = document.getElementById('btn-holyrics-admin-unlock');
+      const lockBtn = document.getElementById('btn-holyrics-admin-lock');
+      const panel = document.getElementById('holyrics-profiles-panel');
+      const rotateBox = document.getElementById('holyrics-admin-rotate-box');
+      if (badge) {
+        badge.textContent = unlocked ? 'Desbloqueado' : 'Bloqueado';
+        badge.className = unlocked
+          ? 'text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800'
+          : 'text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
+      }
+      if (unlockBtn) unlockBtn.classList.toggle('hidden', unlocked);
+      if (lockBtn) lockBtn.classList.toggle('hidden', !unlocked);
+      if (panel) panel.classList.toggle('hidden', !unlocked);
+      if (rotateBox) rotateBox.classList.toggle('hidden', !unlocked);
+      if (!unlocked) cancelarEdicaoPerfilHolyrics();
+    }
+
     function initHolyricsInputs() {
-      const { apiKey, token } = getHolyricsConfig();
+      const adminInput = document.getElementById('holyrics-admin-key');
       const keyInput = document.getElementById('holyrics-api-key');
       const tokenInput = document.getElementById('holyrics-token');
-      if (keyInput) {
-        keyInput.value = apiKey;
-        keyInput.type = 'password';
+      const savedAdmin = getHolyricsAdminKey();
+      if (adminInput) {
+        adminInput.value = savedAdmin ? '••••••••' : '';
+        adminInput.type = 'password';
       }
-      if (tokenInput) {
-        tokenInput.value = token;
-        tokenInput.type = 'password';
+      if (keyInput) { keyInput.value = ''; keyInput.type = 'password'; }
+      if (tokenInput) { tokenInput.value = ''; tokenInput.type = 'password'; }
+      atualizarUiAuthHolyrics(Boolean(savedAdmin));
+      if (savedAdmin) carregarPerfisHolyricsNuvem();
+    }
+
+    async function desbloquearAdminHolyrics() {
+      const input = document.getElementById('holyrics-admin-key');
+      const raw = input ? input.value.trim() : '';
+      if (!raw || raw === '••••••••') {
+        if (!getHolyricsAdminKey()) {
+          showToast('Informe a Chave ADM da Nuvem.', 'error');
+          return;
+        }
+      } else {
+        setHolyricsAdminKey(raw);
       }
+      const res = await holyricsAdminConfigRequest('GET');
+      if (!res.ok) {
+        setHolyricsAdminKey('');
+        atualizarUiAuthHolyrics(false);
+        showToast(res.error || 'Chave ADM inválida.', 'error');
+        return;
+      }
+      if (input) { input.value = '••••••••'; input.type = 'password'; }
+      window.holyricsProfiles = res.profiles || [];
+      atualizarUiAuthHolyrics(true);
+      renderPerfisHolyricsNuvem();
+      showToast('Configuração na nuvem desbloqueada!', 'success');
+    }
+
+    function bloquearAdminHolyrics() {
+      setHolyricsAdminKey('');
+      window.holyricsProfiles = [];
+      const input = document.getElementById('holyrics-admin-key');
+      if (input) input.value = '';
+      atualizarUiAuthHolyrics(false);
+      showToast('Sessão ADM da nuvem bloqueada.', 'info');
+    }
+
+    async function carregarPerfisHolyricsNuvem() {
+      const res = await holyricsAdminConfigRequest('GET');
+      if (!res.ok) {
+        if (res.unauthorized) atualizarUiAuthHolyrics(false);
+        return;
+      }
+      window.holyricsProfiles = res.profiles || [];
+      renderPerfisHolyricsNuvem();
+    }
+
+    function renderPerfisHolyricsNuvem() {
+      const list = document.getElementById('holyrics-profiles-list');
+      if (!list) return;
+      const profiles = window.holyricsProfiles || [];
+      if (!profiles.length) {
+        list.innerHTML = `<div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-500">Nenhum perfil cadastrado ainda. Clique em "+ Novo Perfil".</div>`;
+        return;
+      }
+      list.innerHTML = profiles.map((p, idx) => {
+        const isOnline = p.last_status === 'online';
+        const isOffline = p.last_status === 'offline';
+        const badgeCls = isOnline
+          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+          : isOffline
+            ? 'bg-slate-100 text-slate-600 border-slate-200'
+            : p.last_status === 'error'
+              ? 'bg-red-100 text-red-700 border-red-200'
+              : 'bg-sky-50 text-sky-700 border-sky-200';
+        const statusTxt = isOnline
+          ? `Online${p.last_version ? ' · v' + p.last_version : ''}`
+          : isOffline
+            ? 'Offline'
+            : p.last_status === 'error'
+              ? 'Erro'
+              : 'Não testado';
+        const pid = esc(p.id);
+        return `
+          <div class="p-3 rounded-2xl bg-white border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs ${p.enabled ? '' : 'opacity-60'}">
+            <div class="min-w-0 space-y-0.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">#${idx + 1}</span>
+                <span class="font-bold text-slate-900 truncate">${esc(p.label)}</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${badgeCls}">${esc(statusTxt)}</span>
+                ${p.enabled ? '' : '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">Desativado</span>'}
+              </div>
+              <div class="font-mono text-[11px] text-slate-500">Key: ${esc(p.api_key_masked)} · Token: ${esc(p.token_masked)}</div>
+              ${p.last_error && !isOnline ? `<div class="text-[11px] text-red-600 truncate">${esc(p.last_error)}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="moverPerfilHolyrics('${pid}', -1)" ${idx === 0 ? 'disabled' : ''} class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 font-bold" title="Subir prioridade">↑</button>
+              <button type="button" onclick="moverPerfilHolyrics('${pid}', 1)" ${idx === profiles.length - 1 ? 'disabled' : ''} class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-700 font-bold" title="Descer prioridade">↓</button>
+              <button type="button" onclick="togglePerfilHolyrics('${pid}')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold">${p.enabled ? 'Pausar' : 'Ativar'}</button>
+              <button type="button" onclick="editarPerfilHolyrics('${pid}')" class="px-2.5 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-ibns-blue font-semibold">Editar</button>
+              <button type="button" onclick="removerPerfilHolyrics('${pid}')" class="px-2 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-600 font-semibold" title="Remover perfil">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function abrirNovoPerfilHolyrics() {
+      const form = document.getElementById('holyrics-profile-form');
+      if (!form) return;
+      document.getElementById('holyrics-profile-form-title').textContent = 'Novo Perfil Holyrics na Nuvem';
+      document.getElementById('holyrics-profile-id').value = '';
+      document.getElementById('holyrics-profile-label').value = '';
+      document.getElementById('holyrics-profile-enabled').checked = true;
+      const k = document.getElementById('holyrics-api-key');
+      const t = document.getElementById('holyrics-token');
+      k.value = ''; k.type = 'password'; k.placeholder = 'Cole a api_key do Holyrics';
+      t.value = ''; t.type = 'password'; t.placeholder = 'Cole o token do Holyrics';
+      form.classList.remove('hidden');
+    }
+
+    function editarPerfilHolyrics(id) {
+      const p = (window.holyricsProfiles || []).find(x => x.id === id);
+      const form = document.getElementById('holyrics-profile-form');
+      if (!p || !form) return;
+      document.getElementById('holyrics-profile-form-title').textContent = `Editar: ${p.label}`;
+      document.getElementById('holyrics-profile-id').value = p.id;
+      document.getElementById('holyrics-profile-label').value = p.label;
+      document.getElementById('holyrics-profile-enabled').checked = Boolean(p.enabled);
+      const k = document.getElementById('holyrics-api-key');
+      const t = document.getElementById('holyrics-token');
+      k.value = ''; k.type = 'password'; k.placeholder = `Manter atual (${p.api_key_masked})`;
+      t.value = ''; t.type = 'password'; t.placeholder = `Manter atual (${p.token_masked})`;
+      form.classList.remove('hidden');
+    }
+
+    function cancelarEdicaoPerfilHolyrics() {
+      const form = document.getElementById('holyrics-profile-form');
+      if (form) form.classList.add('hidden');
+      const k = document.getElementById('holyrics-api-key');
+      const t = document.getElementById('holyrics-token');
+      if (k) k.value = '';
+      if (t) t.value = '';
+    }
+
+    async function salvarPerfilHolyricsNuvem() {
+      const id = (document.getElementById('holyrics-profile-id')?.value || '').trim();
+      const label = (document.getElementById('holyrics-profile-label')?.value || '').trim();
+      const enabled = Boolean(document.getElementById('holyrics-profile-enabled')?.checked);
+      const api_key = (document.getElementById('holyrics-api-key')?.value || '').trim();
+      const token = (document.getElementById('holyrics-token')?.value || '').trim();
+      if (!label) { showToast('Informe o nome do perfil.', 'error'); return; }
+      if (!id && (!api_key || !token)) { showToast('API Key e Token são obrigatórios para novo perfil.', 'error'); return; }
+
+      const btn = document.getElementById('btn-save-holyrics-profile');
+      if (btn) { btn.disabled = true; btn.textContent = 'Salvando e testando...'; }
+      const res = await holyricsAdminConfigRequest('POST', { op: 'upsert', id, label, enabled, api_key, token });
+      if (btn) { btn.disabled = false; btn.textContent = 'Salvar na Nuvem & Testar'; }
+
+      if (!res.ok) {
+        if (res.unauthorized) atualizarUiAuthHolyrics(false);
+        showToast(res.error || 'Erro ao salvar perfil na nuvem.', 'error');
+        return;
+      }
+      window.holyricsProfiles = res.profiles || [];
+      cancelarEdicaoPerfilHolyrics();
+      renderPerfisHolyricsNuvem();
+      const onlineMsg = res.profile && res.profile.online ? ' (Online!)' : ' (Salvo - atualmente offline)';
+      showToast(`Perfil "${label}" salvo na nuvem${onlineMsg}`, 'success');
+      if (window.atualizarHolyricsAoVivo) window.atualizarHolyricsAoVivo(false);
+    }
+
+    async function moverPerfilHolyrics(id, delta) {
+      const ids = (window.holyricsProfiles || []).map(p => p.id);
+      const idx = ids.indexOf(id);
+      const target = idx + delta;
+      if (idx < 0 || target < 0 || target >= ids.length) return;
+      [ids[idx], ids[target]] = [ids[target], ids[idx]];
+      const res = await holyricsAdminConfigRequest('POST', { op: 'reorder', ordered_ids: ids });
+      if (!res.ok) { showToast(res.error || 'Erro ao reordenar perfis.', 'error'); return; }
+      window.holyricsProfiles = res.profiles || [];
+      renderPerfisHolyricsNuvem();
+      showToast('Prioridade atualizada na nuvem!', 'success');
+    }
+
+    async function togglePerfilHolyrics(id) {
+      const p = (window.holyricsProfiles || []).find(x => x.id === id);
+      if (!p) return;
+      const res = await holyricsAdminConfigRequest('POST', { op: 'upsert', id: p.id, label: p.label, enabled: !p.enabled, priority: p.priority });
+      if (!res.ok) { showToast(res.error || 'Erro ao atualizar perfil.', 'error'); return; }
+      window.holyricsProfiles = res.profiles || [];
+      renderPerfisHolyricsNuvem();
+    }
+
+    async function removerPerfilHolyrics(id) {
+      const p = (window.holyricsProfiles || []).find(x => x.id === id);
+      if (!p || !confirm(`Remover o perfil "${p.label}" da nuvem?`)) return;
+      const res = await holyricsAdminConfigRequest('POST', { op: 'delete', id });
+      if (!res.ok) { showToast(res.error || 'Erro ao remover perfil.', 'error'); return; }
+      window.holyricsProfiles = res.profiles || [];
+      renderPerfisHolyricsNuvem();
+      showToast('Perfil removido da nuvem.', 'info');
+    }
+
+    async function rotacionarChaveAdmHolyrics() {
+      const input = document.getElementById('holyrics-new-admin-key');
+      const newKey = input ? input.value.trim() : '';
+      if (newKey.length < 12) { showToast('A nova chave ADM precisa ter no mínimo 12 caracteres.', 'error'); return; }
+      const res = await holyricsAdminConfigRequest('POST', { op: 'rotate_admin_key', new_key: newKey });
+      if (!res.ok) { showToast(res.error || 'Erro ao atualizar chave ADM.', 'error'); return; }
+      setHolyricsAdminKey(newKey);
+      if (input) input.value = '';
+      showToast('Chave ADM da nuvem atualizada com sucesso!', 'success');
     }
 
     // Formata o item que de fato está sendo projetado no telão (GetCurrentPresentation)
@@ -2159,37 +2560,36 @@
     }
 
     async function testarConexaoHolyrics() {
-      const keyInput = document.getElementById('holyrics-api-key');
-      const tokenInput = document.getElementById('holyrics-token');
       const indicator = document.getElementById('holyrics-status-indicator');
       const statusMsg = document.getElementById('holyrics-status-msg');
       const preview = document.getElementById('holyrics-live-preview');
 
-      if (keyInput && keyInput.value.trim()) {
-        localStorage.setItem('ibns_holyrics_api_key', keyInput.value.trim());
-        keyInput.type = 'password';
-      }
-      if (tokenInput && tokenInput.value.trim()) {
-        localStorage.setItem('ibns_holyrics_token', tokenInput.value.trim());
-        tokenInput.type = 'password';
-      }
-
-      if (statusMsg) statusMsg.textContent = 'Testando conexão com servidor Holyrics Relay...';
+      if (statusMsg) statusMsg.textContent = 'Testando conexão com Holyrics Relay na Nuvem...';
       if (indicator) indicator.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
 
-      // Consulta a apresentação real em exibição no momento via GetCurrentPresentation
+      // Se a sessão ADM estiver desbloqueada, testa todos os perfis e persiste o status no servidor
+      if (getHolyricsAdminKey()) {
+        const probeAll = await holyricsAdminConfigRequest('POST', { op: 'test_all' });
+        if (probeAll.ok && Array.isArray(probeAll.profiles)) {
+          window.holyricsProfiles = probeAll.profiles;
+          renderPerfisHolyricsNuvem();
+        }
+      }
+
+      // Consulta a apresentação real em exibição no momento via GetCurrentPresentation (público read-only)
       const resp = await holyricsRequest('GetCurrentPresentation', { include_slides: true });
       if (resp && resp.status === 'ok') {
         if (indicator) indicator.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500';
-        if (statusMsg) statusMsg.textContent = 'Conexão ativa com Holyrics! Credenciais protegidas 🔒 (Plano Advanced)';
+        const perfilLabel = resp.activeProfile ? ` [${resp.activeProfile}]` : '';
+        if (statusMsg) statusMsg.textContent = `Conexão ativa com Holyrics${perfilLabel}! Credenciais protegidas no servidor.`;
         if (preview) {
           preview.classList.remove('hidden');
           const pres = formatCurrentPresentation(resp.data);
           preview.innerHTML = pres.active
-            ? `<div class="space-y-1"><div class="flex items-center gap-1.5 font-bold text-ibns-blue"><span>Projetando agora:</span> <span>${esc(pres.title)}</span></div><div class="text-slate-600 bg-white p-2 rounded-xl border border-slate-200/80 font-mono text-[11px]">${esc(pres.display)}</div></div>`
-            : `<span class="text-slate-500">Holyrics conectado com sucesso! (Nenhum slide ou versículo sendo projetado no momento)</span>`;
+            ? `<div class="space-y-1"><div class="flex items-center gap-1.5 font-bold text-ibns-blue"><span>Projetando agora${esc(perfilLabel)}:</span> <span>${esc(pres.title)}</span></div><div class="text-slate-600 bg-white p-2 rounded-xl border border-slate-200/80 font-mono text-[11px]">${esc(pres.display)}</div></div>`
+            : `<span class="text-slate-500">Holyrics conectado com sucesso${esc(perfilLabel)}! (Nenhum slide ou versículo sendo projetado no momento)</span>`;
         }
-        showToast('Conectado ao Holyrics com sucesso!', 'success');
+        showToast(`Conectado ao Holyrics${perfilLabel} com sucesso!`, 'success');
       } else {
         if (indicator) indicator.className = 'w-2.5 h-2.5 rounded-full bg-red-500';
         const msg = (resp && resp.error) ? resp.error : 'Falha na conexão com Holyrics. Verifique api_key e token.';
@@ -2258,6 +2658,341 @@
       } else {
         showToast('Nenhum culto selecionado para sincronizar.', 'error');
       }
+    }
+
+    // ======== ITENS E DISPARO HOLYRICS: CULTO DE AÇÃO DE GRAÇAS ========
+    const HOLYRICS_ACAO_DE_GRACAS_ITEMS = [
+      // 1. Abertura
+      { type: "title", name: "1. Abertura — Cântico: Gratidão", background_color: "1665A4" },
+      { type: "cp_text", name: "Orientação: Abertura", text: "Abertura e Boas-Vindas — Culto de Ação de Graças\nCântico: Gratidão (Bruna Olly)" },
+      { type: "song", id: 1772900380247 }, // Gratidão (Bruna Olly)
+
+      // 2. Tema & Oração
+      { type: "title", name: "2. Tema, Leitura Bíblica & Oração", background_color: "0C4786" },
+      { type: "cp_text", name: "Orientação: Tema e Oração", text: "Tema: O DEUS QUE OUVE E RESPONDE | Pr. Fábio Félix\nLeitura: Salmo 116.1-2 NVT\nOração Inicial" },
+      { type: "verse", references: "Sl 116.1-2" },
+
+      // 3. Pout-Pourri
+      { type: "title", name: "3. Cânticos Congregacionais — Pout-Pourri", background_color: "1665A4" },
+      { type: "song", id: 1551964312875 }, // Firme Nas Promessas
+      { type: "song", id: 1724018559681 }, // Maravilhosa graça
+      { type: "song", id: 1723380769135 }, // 477 HCC - Mas eu sei em quem tenho crido
+
+      // 4. Bloco 1
+      { type: "title", name: "4. Bloco 1 — Clamor e Libertação de Israel", background_color: "0C4786" },
+      { type: "cp_text", name: "Orientação: Bloco 1", text: "Texto 1: Deus ouviu o clamor de Israel e o libertou\nLeitura Responsiva: Êx 2.23-25; 3.7-8; 15.1-2" },
+      { type: "verse", references: "Ex 2.23-25" },
+      { type: "verse", references: "Ex 3.7-8" },
+      { type: "verse", references: "Ex 15.1-2" },
+
+      // 5. Testemunho 1 & Cântico
+      { type: "title", name: "5. Testemunho 1 & Cântico: Mil Motivos", background_color: "1665A4" },
+      { type: "cp_text", name: "Orientação: Testemunho 1", text: "Testemunho 1 (Membro Convocado) | Cântico de Ação de Graças" },
+      { type: "song", id: 1764511701575 }, // Mil Motivos (Rachel Novaes)
+
+      // 6. Bloco 2
+      { type: "title", name: "6. Bloco 2 — A Oração de Ana Respondida", background_color: "0C4786" },
+      { type: "cp_text", name: "Orientação: Bloco 2", text: "Texto 2: Deus respondeu a oração de Ana\nLeitura Responsiva: 1Sm 1.9-20; 2.1-10" },
+      { type: "verse", references: "1Sm 1.9-20" },
+      { type: "verse", references: "1Sm 2.1-10" },
+
+      // 7. Testemunho 2 & Cântico
+      { type: "title", name: "7. Testemunho 2 & Cântico: Oração", background_color: "1665A4" },
+      { type: "cp_text", name: "Orientação: Testemunho 2", text: "Testemunho 2 (Membro Convocado) | Cântico de Ação de Graças" },
+      { type: "song", id: 1551964312154 }, // Oração
+
+      // 8. Bloco 3
+      { type: "title", name: "8. Bloco 3 — Pedro Liberto da Prisão", background_color: "0C4786" },
+      { type: "cp_text", name: "Orientação: Bloco 3", text: "Texto 3: Deus libertou Pedro da prisão\nLeitura Responsiva: At 12.1-17" },
+      { type: "verse", references: "At 12.1-17" },
+
+      // 9. Testemunho 3 & Cântico
+      { type: "title", name: "9. Testemunho 3 & Cântico", background_color: "1665A4" },
+      { type: "cp_text", name: "Orientação: Testemunho 3", text: "Testemunho 3 (Membro Convocado) | Louvor & Ação de Graças" },
+
+      // 10. Bloco 4
+      { type: "title", name: "10. Bloco 4 — Transformou o Luto em Alegria", background_color: "0C4786" },
+      { type: "cp_text", name: "Orientação: Bloco 4", text: "Texto 4: Deus transformou o luto em alegria\nLeitura Responsiva: Sl 30.1-12" },
+      { type: "verse", references: "Sl 30.1-12" },
+
+      // 11. Testemunho 4 & Cântico
+      { type: "title", name: "11. Testemunho 4 & Cântico", background_color: "1665A4" },
+      { type: "cp_text", name: "Orientação: Testemunho 4", text: "Testemunho 4 (Membro Convocado) | Louvor & Ação de Graças" },
+
+      // 12. Bloco 5
+      { type: "title", name: "12. Bloco 5 — Jonas: Clamor no Ventre e Salvação", background_color: "0C4786" },
+      { type: "cp_text", name: "Orientação: Bloco 5", text: "Texto 5: Deus salvou Jonas e restaurou sua vida\nLeitura Responsiva: Jn 2.1-10" },
+      { type: "verse", references: "Jn 2.1-10" },
+
+      // 13. Testemunho 5 & Cântico
+      { type: "title", name: "13. Testemunho 5 & Cântico", background_color: "1665A4" },
+      { type: "cp_text", name: "Orientação: Testemunho 5", text: "Testemunho 5 (Membro Convocado) | Louvor & Ação de Graças" },
+
+      // 14. Bloco 6
+      { type: "title", name: "14. Bloco 6 — Gratidão pela Cura da Lepra", background_color: "0C4786" },
+      { type: "cp_text", name: "Orientação: Bloco 6", text: "Texto 6: Cura da lepra recebida com gratidão\nLeitura Responsiva: Lc 17.11-19" },
+      { type: "verse", references: "Lc 17.11-19" },
+
+      // 15. Testemunho 6 & Cântico
+      { type: "title", name: "15. Testemunho 6 & Cântico", background_color: "1665A4" },
+      { type: "cp_text", name: "Orientação: Testemunho 6", text: "Testemunho 6 (Membro Convocado) | Louvor & Ação de Graças" },
+
+      // 16. Bloco 7
+      { type: "title", name: "16. Bloco 7 — Livrou a Minha Alma da Morte", background_color: "0C4786" },
+      { type: "cp_text", name: "Orientação: Bloco 7", text: "Texto 7: Deus ouviu a voz e livrou da morte\nLeitura Responsiva: Sl 116.1-14" },
+      { type: "verse", references: "Sl 116.1-14" },
+
+      // 17. Testemunho 7 & Cântico
+      { type: "title", name: "17. Testemunho 7 & Cântico", background_color: "1665A4" },
+      { type: "cp_text", name: "Orientação: Testemunho 7", text: "Testemunho 7 (Membro Convocado) | Louvor & Ação de Graças" },
+
+      // 18. Reflexão da Palavra
+      { type: "title", name: "18. Reflexão da Palavra de Deus", background_color: "0C4786" },
+      { type: "countdown_cp", name: "25:00 - Contagem regressiva", minutes: 25, stop_at_zero: true },
+      { type: "cp_text", name: "Orientação: Mensagem", text: "Mensagem: Pr. Fábio Félix — O Deus que Ouve e Responde (Sl 116.1-2)" },
+      { type: "verse", references: "Sl 116.1-2" },
+
+      // 19. Agradecimentos & Bênção
+      { type: "title", name: "19. Agradecimentos, Cântico Final e Bênção", background_color: "1665A4" },
+      { type: "cp_text", name: "Orientação: Encerramento", text: "Encerramento, Agradecimentos Finais e Bênção Apostólica | Pastoral" },
+
+      // 20. Jantar & Comunhão
+      { type: "title", name: "20. Jantar de Ação de Graças & Comunhão", background_color: "0C4786" },
+      { type: "countdown_cp", name: "60:00 - Comunhão e Jantar", minutes: 60, stop_at_zero: true },
+      { type: "cp_text", name: "Orientação: Jantar", text: "Jantar de Ação de Graças — Todos no Salão Social!" }
+    ];
+
+    async function enviarOrdemAcaoDeGracasHolyrics() {
+      if (!confirm('Deseja enviar a ordem completa dos 20 momentos do Culto de Ação de Graças para o Telão do Holyrics agora?')) return;
+      
+      const btns = document.querySelectorAll('#btn-enviar-acao-gracas-holyrics, button[onclick="enviarOrdemAcaoDeGracasHolyrics()"]');
+      btns.forEach(b => {
+        b.dataset.prevHtml = b.innerHTML;
+        b.disabled = true;
+        b.innerHTML = `<svg class="w-4 h-4 animate-spin shrink-0" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Conectando ao Holyrics...`;
+      });
+      
+      try {
+        showToast('Ativando Culto de Ação de Graças no Holyrics...', 'info');
+        // 1. Ativa o evento no Holyrics
+        await holyricsRequest('SetCurrentSchedule', { event_id: '1794792080838' }, 'send');
+
+        // 2. Consulta itens atuais para limpar playlist e evitar duplicidade
+        const currentPlResp = await holyricsRequest('GetMediaPlaylist', {});
+        const currentItems = (currentPlResp && currentPlResp.status === 'ok' && Array.isArray(currentPlResp.data)) ? currentPlResp.data : [];
+        if (currentItems.length > 0) {
+          const idxs = currentItems.map((_, i) => i);
+          await holyricsRequest('RemoveFromMediaPlaylist', { indexes: idxs }, 'send');
+        }
+
+        // 3. Envia os 59 itens litúrgicos
+        btns.forEach(b => {
+          b.innerHTML = `<svg class="w-4 h-4 animate-spin shrink-0" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Enviando 59 itens litúrgicos...`;
+        });
+        await holyricsRequest('AddToPlaylist', { items: HOLYRICS_ACAO_DE_GRACAS_ITEMS }, 'send');
+
+        // 4. Sucesso e Feedback
+        showToast('Sucesso! Ordem de Ação de Graças enviada ao Holyrics (59 itens prontos no telão).', 'success');
+        const statusMsg = document.getElementById('holyrics-status-msg');
+        if (statusMsg) statusMsg.textContent = 'Ordem do Culto de Ação de Graças (59 itens) ativa no Holyrics!';
+        if (window.atualizarHolyricsAoVivo) window.atualizarHolyricsAoVivo(true);
+      } catch (err) {
+        console.error('Erro ao enviar ordem para Holyrics:', err);
+        showToast('Erro ao enviar para Holyrics: ' + (err.message || err), 'error');
+      } finally {
+        btns.forEach(b => {
+          b.disabled = false;
+          if (b.dataset.prevHtml) b.innerHTML = b.dataset.prevHtml;
+        });
+      }
+    }
+
+    // ========================================================
+    // INTEGRAÇÃO UNIVERSAL HOLYRICS (CRIAR/EDITAR & ENVIAR)
+    // ========================================================
+    async function construirItensHolyricsParaEvento(ev) {
+      if (!ev) return [];
+
+      // Se for o culto especial de Ação de Graças, utiliza a ordem completa de 59 itens
+      if (ev.data === '2026-11-27' || (ev.tipo && ev.tipo.toLowerCase().includes('graças'))) {
+        if (typeof HOLYRICS_ACAO_DE_GRACAS_ITEMS !== 'undefined' && Array.isArray(HOLYRICS_ACAO_DE_GRACAS_ITEMS) && HOLYRICS_ACAO_DE_GRACAS_ITEMS.length) {
+          return HOLYRICS_ACAO_DE_GRACAS_ITEMS;
+        }
+      }
+
+      const itens = [];
+      const ordem = ev.ordem || [];
+
+      // Cabeçalho geral do culto
+      itens.push({
+        type: "title",
+        name: `${ev.tipo || 'Culto'} — ${ev.tema || 'IBNS'}`,
+        background_color: "0C4786"
+      });
+
+      itens.push({
+        type: "cp_text",
+        name: "Orientação: Início do Culto",
+        text: `${ev.tipo || 'Culto'}\nData: ${formatDate(ev.data)} às ${ev.hora || '19:00'}${ev.pregador ? '\nPregador: ' + ev.pregador : ''}${ev.dirigente ? '\nDirigente: ' + ev.dirigente : ''}`,
+        display_ahead: true
+      });
+
+      for (let i = 0; i < ordem.length; i++) {
+        const item = ordem[i];
+        const etapaNome = item.etapa || `Momento ${i + 1}`;
+        const min = parseInt(item.min) || 5;
+        const corBg = (i % 2 === 0) ? "1665A4" : "0C4786";
+
+        // Card de Título no Telão
+        itens.push({
+          type: "title",
+          name: `${i + 1}. ${etapaNome}`,
+          background_color: corBg
+        });
+
+        // Orientação de Púlpito (Stage / CP Text)
+        let orientacao = `${etapaNome} (${min} min)`;
+        if (item.responsavel) orientacao += `\nResponsável: ${item.responsavel}`;
+        if (item.hora) orientacao += ` [Horário previsto: ${item.hora}]`;
+        itens.push({
+          type: "cp_text",
+          name: `Orientação: ${etapaNome}`,
+          text: orientacao,
+          display_ahead: true
+        });
+
+        // Se for reflexão / pregação / mensagem ou duração >= 15 min, adiciona timer regressivo
+        if (min >= 15 || (item.tipo && (item.tipo.includes('pregacao') || item.tipo.includes('reflexao') || item.tipo.includes('mensagem')))) {
+          itens.push({
+            type: "countdown_cp",
+            name: `${min}:00 - ${etapaNome}`,
+            minutes: min,
+            seconds: 0,
+            stop_at_zero: true
+          });
+        }
+
+        // Se for música ou tiver indicação de louvor
+        if (item.tipo === 'musica' || (item.musica && (typeof item.musica === 'object' || typeof item.musica === 'string'))) {
+          let songId = null;
+          let songName = '';
+
+          if (typeof item.musica === 'object' && item.musica) {
+            songId = item.musica.id || item.musica.song_id || null;
+            songName = item.musica.title || item.musica.nome || etapaNome;
+          } else if (typeof item.musica === 'string') {
+            songName = item.musica;
+          }
+
+          if (songId) {
+            itens.push({
+              type: "song",
+              song_id: String(songId),
+              reference_id: String(songId),
+              name: songName
+            });
+          } else {
+            const termoBusca = songName || etapaNome.replace(/^\d+[\.\-\s]*/, '').replace(/cântico[s]?[:\s]*/i, '').trim();
+            if (termoBusca && termoBusca.length >= 3) {
+              try {
+                const sResp = await holyricsRequest('SearchSong', { text: termoBusca });
+                if (sResp && sResp.status === 'ok' && Array.isArray(sResp.data) && sResp.data.length > 0) {
+                  const encontrada = sResp.data[0];
+                  itens.push({
+                    type: "song",
+                    song_id: String(encontrada.id),
+                    reference_id: String(encontrada.id),
+                    name: encontrada.title || termoBusca
+                  });
+                }
+              } catch (e) {
+                console.warn('Não foi possível buscar música no Holyrics:', termoBusca, e);
+              }
+            }
+          }
+        }
+      }
+
+      return itens;
+    }
+
+    async function enviarEventoParaHolyrics(eventoIndex, silent = false) {
+      const ev = (window.eventos && window.eventos[eventoIndex]) ? window.eventos[eventoIndex] : null;
+      if (!ev) {
+        showToast('Evento não encontrado para envio.', 'error');
+        return;
+      }
+
+      if (!silent) {
+        const confirma = confirm(`Deseja enviar a ordem litúrgica do culto "${ev.tipo || 'Culto'}" (${formatDate(ev.data)}) para o Telão do Holyrics agora?`);
+        if (!confirma) return;
+      }
+
+      showToast(`Conectando ao Holyrics para enviar "${ev.tipo || 'Culto'}"...`, 'info');
+
+      try {
+        const itens = await construirItensHolyricsParaEvento(ev);
+        if (!itens || !itens.length) {
+          showToast('Nenhum item de liturgia configurado neste culto.', 'warning');
+          return;
+        }
+
+        if (ev.data === '2026-11-27' || (ev.tipo && ev.tipo.toLowerCase().includes('graças'))) {
+          try {
+            await holyricsRequest('SetCurrentSchedule', { event_id: '1794792080838' }, 'send');
+          } catch (e) {
+            console.warn('SetCurrentSchedule ignorado ou já ativo:', e);
+          }
+        }
+
+        try {
+          const currentPlResp = await holyricsRequest('GetMediaPlaylist', {});
+          const currentItems = (currentPlResp && currentPlResp.status === 'ok' && Array.isArray(currentPlResp.data)) ? currentPlResp.data : [];
+          if (currentItems.length > 0) {
+            const idxs = currentItems.map((_, i) => i);
+            await holyricsRequest('RemoveFromMediaPlaylist', { indexes: idxs }, 'send');
+          }
+        } catch (errPl) {
+          console.warn('Não foi possível limpar playlist anterior:', errPl);
+        }
+
+        const addResp = await holyricsRequest('AddToPlaylist', { items: itens }, 'send');
+        if (addResp && addResp.status === 'error') {
+          throw new Error(addResp.error || 'Erro ao adicionar itens à playlist do Holyrics');
+        }
+
+        showToast(`Sucesso! Ordem litúrgica enviada ao Holyrics (${itens.length} itens prontos no telão).`, 'success');
+        const statusMsg = document.getElementById('holyrics-status-msg');
+        if (statusMsg) {
+          statusMsg.textContent = `Culto "${ev.tipo || 'Culto'}" (${itens.length} itens) carregado no Holyrics!`;
+        }
+        if (window.atualizarHolyricsAoVivo) window.atualizarHolyricsAoVivo(true);
+        if (window.carregarPlaylistHolyrics && window.visaoEquipeAtiva) window.carregarPlaylistHolyrics(false);
+      } catch (err) {
+        console.error('Erro ao enviar evento para o Holyrics:', err);
+        showToast('Falha ao enviar para o Holyrics: ' + (err.message || err), 'error');
+      }
+    }
+
+    async function enviarCultoAtivoParaHolyrics() {
+      const ev = (window.selectedEventoId) ? findEventById(window.selectedEventoId) : null;
+      let idx = -1;
+      if (ev) {
+        idx = window.eventos.findIndex(e => (e.evento_id && e.evento_id === ev.evento_id) || (e.data === ev.data && e.hora === ev.hora));
+      }
+      if (idx === -1) {
+        const evsNoDia = findEventsByDate(window.dataSelecionada);
+        if (evsNoDia.length) {
+          idx = window.eventos.findIndex(e => e === evsNoDia[0]);
+        }
+      }
+
+      if (idx === -1) {
+        showToast('Nenhum culto ativo selecionado no momento.', 'warning');
+        return;
+      }
+
+      await enviarEventoParaHolyrics(idx, false);
     }
 
     function toggleHolyricsExpand() {
@@ -2352,16 +3087,32 @@
             const pres = formatCurrentPresentation(null);
             window.holyricsCurrentPresentation = pres;
             window.holyricsCurrentText = '';
-            if (titleEl) titleEl.textContent = 'Holyrics Conectado';
+            if (window.visaoEquipeAtiva) {
+              widget.classList.remove('hidden');
+              widget.classList.add('block');
+            } else {
+              widget.classList.add('hidden');
+              widget.classList.remove('block');
+            }
+            if (titleEl) titleEl.textContent = `Holyrics Conectado${resp.activeProfile ? ' · ' + resp.activeProfile : ''}`;
             if (textEl) textEl.textContent = 'Nenhum slide ou versículo sendo projetado no momento.';
             if (fullTextEl) fullTextEl.textContent = 'Aguardando início da projeção no telão.';
           } else {
             window.holyricsCurrentText = '';
-            widget.classList.add('hidden');
-            widget.classList.remove('block');
+            window.holyricsCurrentPresentation = { active: false, offline: true, title: 'Holyrics offline', display: (resp && resp.error) || 'Todos os PCs do Holyrics estão desconectados.', full: '' };
+            if (window.visaoEquipeAtiva) {
+              widget.classList.remove('hidden');
+              widget.classList.add('block');
+              if (titleEl) titleEl.textContent = 'Holyrics Offline';
+              if (textEl) textEl.textContent = (resp && resp.error) || 'Todos os PCs configurados estão desconectados.';
+              if (fullTextEl) fullTextEl.textContent = 'Verifique se o Holyrics está aberto na igreja ou no notebook de backup.';
+            } else {
+              widget.classList.add('hidden');
+              widget.classList.remove('block');
+            }
           }
         }
-        if (mostrarToast) showToast('Sem apresentação ativa no telão no momento.', 'info');
+        if (mostrarToast) showToast((resp && resp.error) ? resp.error : 'Sem apresentação ativa no telão no momento.', 'info');
       }
     }
 
@@ -2411,10 +3162,14 @@
         const titulo = song.title || song.name || 'Sem título';
         const artista = song.artist || song.author || '';
         const tom = song.key || (song.extras && song.extras.Tom) || '';
-        const bpm = song.bpm || 0;
+        const bpmNum = Number(song.bpm);
+        const bpm = Number.isFinite(bpmNum) && bpmNum > 0 ? Math.round(bpmNum) : 0;
         const isLive = liveTitle.includes(titulo.toLowerCase()) || (liveText && liveText.includes(titulo.toLowerCase()));
-        const ytUrl = song.streaming?.audio?.youtube ? (song.streaming.audio.youtube.startsWith('http') ? song.streaming.audio.youtube : `https://youtube.com/watch?v=${song.streaming.audio.youtube}`) : '';
-        const cifraUrl = song.extras?.Cifra || '';
+        const rawYt = song.streaming?.audio?.youtube ? String(song.streaming.audio.youtube).trim() : '';
+        const candidateYt = rawYt ? (/^https?:\/\//i.test(rawYt) ? rawYt : `https://youtube.com/watch?v=${encodeURIComponent(rawYt)}`) : '';
+        const ytUrl = /^https?:\/\//i.test(candidateYt) ? candidateYt : '';
+        const rawCifra = song.extras?.Cifra ? String(song.extras.Cifra).trim() : '';
+        const cifraUrl = /^https?:\/\//i.test(rawCifra) ? rawCifra : '';
 
         return `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 rounded-2xl border transition-all duration-200 ${isLive ? 'bg-sky-50/80 border-ibns-blue ring-2 ring-sky-300 shadow-sm' : 'bg-white border-slate-200/80 hover:border-sky-200'}">
@@ -2445,6 +3200,9 @@
     function toggleVisaoEquipe() {
       window.visaoEquipeAtiva = !window.visaoEquipeAtiva;
       renderCulto();
+      if (window.visaoEquipeAtiva && typeof atualizarHolyricsAoVivo === 'function') {
+        atualizarHolyricsAoVivo(false);
+      }
     }
 
     function importarJSONPlanejamento() {
@@ -2824,6 +3582,85 @@
     // ========================================================
     // UTILITÁRIOS DE FORMATAÇÃO
     // ========================================================
+    function mapearDescricaoSlide(tagStr, fallbackNum = 1) {
+      if (!tagStr) return 'V' + fallbackNum;
+      const s = String(tagStr).toLowerCase().replace(/[\[\]#]/g, '').trim();
+
+      if (/^(v1|verso\s*1|estrofe\s*1)/i.test(s)) return 'V1';
+      if (/^(v2|verso\s*2|estrofe\s*2)/i.test(s)) return 'V2';
+      if (/^(v3|verso\s*3|estrofe\s*3)/i.test(s)) return 'V3';
+      if (/^(v4|verso\s*4|estrofe\s*4)/i.test(s)) return 'V4';
+      if (/^(v5|verso\s*5|estrofe\s*5)/i.test(s)) return 'V5';
+      if (/^(r3|refr[aã]o\s*3|coro\s*3|chorus\s*3)/i.test(s)) return 'R3';
+      if (/^(r2|refr[aã]o\s*2|coro\s*2|chorus\s*2)/i.test(s)) return 'R2';
+      if (/^(r|refr[aã]o|coro|chorus)/i.test(s)) return 'Refrão';
+      if (/^(pr[eé][\s\-_]*refr[aã]o\s*2|p2|pre[\s\-_]*chorus\s*2)/i.test(s)) return 'Pré-Refrão 2';
+      if (/^(pr[eé][\s\-_]*refr[aã]o|p|pre[\s\-_]*chorus)/i.test(s)) return 'Pré-Refrão';
+      if (/^(ponte|bridge|b)/i.test(s)) return 'Ponte';
+      if (/^(final|fim|outro|ending|f)/i.test(s)) return 'Final';
+      if (/^(intro|introdu[cç][aã]o|prel[uú]dio|i)/i.test(s)) return 'I';
+      if (/^(solo|instrumental|espont[aâ]neo|s)/i.test(s)) return 'S';
+
+      return tagStr.replace(/[\[\]]/g, '').trim();
+    }
+
+    function formatarLetraDuasLinhas(texto) {
+      if (!texto) return [];
+      const lines = String(texto).split(/\r?\n/).map(l => l.trim());
+      const slides = [];
+      let currentDesc = '';
+      let currentLines = [];
+      let sectionIndex = 1;
+
+      function flushCurrent() {
+        if (currentLines.length === 0) return;
+        const desc = currentDesc || ('V' + sectionIndex);
+        for (let i = 0; i < currentLines.length; i += 2) {
+          const l1 = currentLines[i];
+          const l2 = (i + 1 < currentLines.length) ? currentLines[i + 1] : '';
+          slides.push({
+            text: l2 ? `${l1}\n${l2}` : l1,
+            slide_description: desc
+          });
+        }
+        currentLines = [];
+        if (!currentDesc) sectionIndex++;
+      }
+
+      for (const line of lines) {
+        if (!line) {
+          flushCurrent();
+          continue;
+        }
+        if ((line.startsWith('[') && line.endsWith(']')) || (line.startsWith('#') && line.length > 1)) {
+          flushCurrent();
+          currentDesc = mapearDescricaoSlide(line);
+          continue;
+        }
+        currentLines.push(line);
+      }
+      flushCurrent();
+      return slides;
+    }
+
+    function getMesAbreviado(m) {
+      const map = {
+        '01': 'JAN', '1': 'JAN',
+        '02': 'FEV', '2': 'FEV',
+        '03': 'MAR', '3': 'MAR',
+        '04': 'ABR', '4': 'ABR',
+        '05': 'MAI', '5': 'MAI',
+        '06': 'JUN', '6': 'JUN',
+        '07': 'JUL', '7': 'JUL',
+        '08': 'AGO', '8': 'AGO',
+        '09': 'SET', '9': 'SET',
+        '10': 'OUT',
+        '11': 'NOV',
+        '12': 'DEZ'
+      };
+      return (m && map[String(m).trim()]) ? map[String(m).trim()] : (m || '--');
+    }
+
     function formatDate(d) {
       if (!d) return '--';
       const parts = d.split('-');
@@ -2850,7 +3687,8 @@
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     // Inicialização da Página

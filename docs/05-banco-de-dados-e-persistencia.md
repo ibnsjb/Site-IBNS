@@ -5,8 +5,15 @@
 | **Código** | DOC-05-PERSISTENCIA |
 | **Projeto** | Site IBNS |
 | **Responsável** | Otávio (DBA Architect) |
-| **Data** | 08/11/2026 |
-| **Status** | Homologado · Sprint 1 |
+| **Data** | 30/12/2026 |
+| **Status** | Homologado · Sprint 4 (Tabelas Privadas Holyrics no Supabase) |
+
+---
+
+## 0. Tabelas Privadas Ativas no Supabase `Orbit` (Sprint 4)
+Criadas via migrations `supabase/migrations/20261230_ibns_holyrics_cloud_config.sql` e `20261230_ibns_holyrics_pbkdf2.sql` com **RLS ativo e `REVOKE ALL` para `PUBLIC`, `anon` e `authenticated`** (acesso exclusivo via `service_role` dentro de `holyrics-relay` v3):
+- `public.ibns_holyrics_profiles`: armazena os PCs/perfis Holyrics (`id`, `label`, `api_key`, `token`, `priority`, `enabled`, `last_status`, `last_version`, `last_error`, `last_checked_at`, `created_at`, `updated_at`).
+- `public.ibns_holyrics_admin`: armazena apenas o hash **PBKDF2-SHA256 (100.000 iterações)** com salt aleatório da Chave ADM da Nuvem (`id = 'default'`, `secret_hash` validado por `CHECK ^pbkdf2:100000:[a-f0-9]{32}:[a-f0-9]{64}$`, `updated_at`).
 
 ---
 

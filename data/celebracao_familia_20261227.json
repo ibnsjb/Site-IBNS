@@ -1,0 +1,238 @@
+{
+  "igreja": "Igreja Batista Nova Sião",
+  "endereco": "Rua Benfica, 573, Jd. Brasil, São Paulo, SP",
+  "data": "2026-12-27",
+  "tipo": "Celebração da Família",
+  "hora": "10:00",
+  "tema": "A Chegada do Rei",
+  "serie": "Chegou o Natal",
+  "serie_base": "Mateus 2.1-12",
+  "texto_base": "Mateus 2.1-12 (vv. 2-3, 4-8, 11-12)",
+  "pregador": "Pr. Fábio Félix",
+  "dirigente": "A definir",
+  "youtube_id": "6WvI_FLG6pc",
+  "youtube_url": "https://www.youtube.com/watch?v=6WvI_FLG6pc",
+  "evento_id": "IBNS_Celebracao_da_Familia_20261227_1000",
+  "ordem": [
+    {
+      "hora": "10:00",
+      "etapa": "Vídeo Devocional / Abertura",
+      "min": 5,
+      "tipo": "liturgia",
+      "responsavel": "Multimídia — Bruno Trindade ⏳, Fábio Félix ⏳",
+      "observacoes": "Bem Vindo 3.mp4 + contagem regressiva",
+      "musica": null
+    },
+    {
+      "hora": "10:05",
+      "etapa": "Abertura — Música 1: Grandioso És Tu (Harpa Cristã)",
+      "min": 5,
+      "tipo": "musica",
+      "responsavel": "IBNS - Min. Louvor & Adoração (Ministro: Maiara ⏳)",
+      "observacoes": "1 canção | Tom G · 70 BPM | V1 -> Refrão -> V2 -> Refrão -> V3 -> Refrão -> V4 -> Final",
+      "musica": {
+        "id": "1772369444740",
+        "titulo": "Grandioso És Tu",
+        "artista": "Harpa Cristã",
+        "tom": "G",
+        "bpm": 70,
+        "video": "https://youtu.be/kG6cDY5jQDU",
+        "youtube": "https://youtu.be/kG6cDY5jQDU",
+        "letra": "https://www.vagalume.com.br/harpa-crista/grandioso-es-tu.html",
+        "cifra": "https://www.cifraclub.com.br/harpa-crista/grandioso-es-tu",
+        "audio": "https://www.deezer.com/track/1471980812",
+        "estrutura": "V1 -> Refrão -> V2 -> Refrão -> V3 -> Refrão -> V4 -> Final"
+      }
+    },
+    {
+      "hora": "10:10",
+      "etapa": "Boas-vindas, Leitura Bíblica e Oração",
+      "min": 5,
+      "tipo": "liturgia",
+      "responsavel": "Direção — A definir",
+      "observacoes": "Mateus 2.1-12 (vv. 2-3, 4-8, 11-12)",
+      "musica": null
+    },
+    {
+      "hora": "10:15",
+      "etapa": "Louvor — Música 2 e Música 3",
+      "min": 12,
+      "tipo": "musica",
+      "responsavel": "IBNS - Min. Louvor & Adoração (Ministro: Maiara ⏳)",
+      "observacoes": "2 canções",
+      "musica": [
+        {
+          "id": "1565179162776",
+          "titulo": "Que Ele Cresça (Humildade) (Ao Vivo)",
+          "artista": "Deigma Marques",
+          "tom": "D",
+          "bpm": 144,
+          "video": "https://youtu.be/DZQfsSygjWo",
+          "youtube": "https://youtu.be/DZQfsSygjWo",
+          "letra": "https://m.letras.mus.br/deigma-marques/1893020/",
+          "cifra": "https://www.cifraclub.com.br/deigma-marques/que-ele-cresca",
+          "audio": "https://www.deezer.com/track/89840519",
+          "estrutura": "V1 (2x) -> Refrão -> V1 -> Refrão (2x) -> Final"
+        },
+        {
+          "id": "1565180634212",
+          "titulo": "A Casa É Sua (Ao Vivo)",
+          "artista": "Casa Worship",
+          "tom": "G",
+          "bpm": 133,
+          "video": "https://youtu.be/5QHF5OQeFOs",
+          "youtube": "https://youtu.be/5QHF5OQeFOs",
+          "letra": "https://www.letras.mus.br/casa-worship/a-casa-e-sua/",
+          "cifra": "https://www.cifraclub.com.br/casa-worship/a-casa-e-sua/",
+          "audio": "https://open.spotify.com/track/28FASEgtymj0GisAVqiBLe?si=zVhkTHQ5QuGiq5YQvfLDog",
+          "estrutura": "V1 -> V2 -> Refrão (4x) -> Ponte (2x) -> Refrão (4x) -> Ponte (2x) -> Final"
+        }
+      ]
+    },
+    {
+      "hora": "10:27",
+      "etapa": "Dízimos e Ofertas — Música 4: Abraça-Me (David Quinlan)",
+      "min": 6,
+      "tipo": "musica",
+      "responsavel": "IBNS - Min. Louvor & Adoração (Ministro: Maiara ⏳) / Direção — A definir",
+      "observacoes": "1 canção | Tom G · 140 BPM | V1 -> Pré-Refrão (2x) -> Refrão (3x) -> I -> V1 -> Pré-Refrão (2x) -> Refrão (3x) -> Final",
+      "musica": {
+        "id": "1551964313497",
+        "titulo": "Abraça-Me (Ao Vivo em BH)",
+        "artista": "David Quinlan",
+        "tom": "G",
+        "bpm": 140,
+        "video": "https://youtu.be/U-cBSEeB2jc",
+        "youtube": "https://youtu.be/U-cBSEeB2jc",
+        "letra": "https://m.letras.mus.br/david-quinlan/119503/",
+        "cifra": "https://m.cifraclub.com.br/david-quinlan/abraca-me/",
+        "audio": "https://www.deezer.com/track/559373782",
+        "estrutura": "V1 -> Pré-Refrão (2x) -> Refrão (3x) -> I -> V1 -> Pré-Refrão (2x) -> Refrão (3x) -> Final"
+      }
+    },
+    {
+      "hora": "10:33",
+      "etapa": "Oração de transição",
+      "min": 3,
+      "tipo": "oracao",
+      "responsavel": "Direção — A definir",
+      "observacoes": "",
+      "musica": null
+    },
+    {
+      "hora": "10:36",
+      "etapa": "Vídeo — !OBS-chegou_o_natal_abertura",
+      "min": 3,
+      "tipo": "liturgia",
+      "responsavel": "Multimídia — Bruno Trindade ⏳, Fábio Félix ⏳",
+      "observacoes": "Exibir !OBS-chegou_o_natal_abertura.mp4 (2m38s) imediatamente antes da mensagem",
+      "musica": null
+    },
+    {
+      "hora": "10:39",
+      "etapa": "Mensagem — A Chegada do Rei",
+      "min": 40,
+      "tipo": "mensagem",
+      "responsavel": "Pr. Fábio Félix",
+      "observacoes": "Mateus 2.1-12 (vv. 2-3, 4-8, 11-12) — Diante do Rei que chega, não resista: adore e mude de rota. | Contador regressivo 40:00 no Painel de Comunicação",
+      "musica": null
+    },
+    {
+      "hora": "11:19",
+      "etapa": "Música 5 (Resposta): Jesus, o Plano Perfeito",
+      "min": 5,
+      "tipo": "musica",
+      "responsavel": "IBNS - Min. Louvor & Adoração (Ministro: Maiara ⏳)",
+      "observacoes": "Louvor de resposta | Tom E · 140 BPM | V1 -> Pré-Refrão -> Refrão -> I -> V1 -> Pré-Refrão -> Refrão (3x) -> Final",
+      "musica": {
+        "id": "1551964313531",
+        "titulo": "Jesus, o Plano Perfeito (Live)",
+        "artista": "Renascer Praise",
+        "tom": "E",
+        "bpm": 140,
+        "video": "https://youtu.be/OtDvlKRgJrc",
+        "youtube": "https://youtu.be/OtDvlKRgJrc",
+        "letra": "https://www.letras.mus.br/renascer-praise/plano-perfeito/",
+        "cifra": "https://www.cifraclub.com.br/renascer-praise/plano-perfeito/",
+        "audio": "https://www.deezer.com/track/73218436",
+        "estrutura": "V1 -> Pré-Refrão -> Refrão -> I -> V1 -> Pré-Refrão -> Refrão (3x) -> Final"
+      }
+    },
+    {
+      "hora": "11:24",
+      "etapa": "Avisos da Igreja",
+      "min": 5,
+      "tipo": "aviso",
+      "responsavel": "A definir",
+      "observacoes": "Culto da Virada 31/12, Campanha de Alimentos, Oferta Natal Missões e Sião Kids, PGMs",
+      "musica": null
+    },
+    {
+      "hora": "11:29",
+      "etapa": "Encerramento / Bênção final",
+      "min": 3,
+      "tipo": "bencao",
+      "responsavel": "Pastoral / Direção — A definir",
+      "observacoes": "",
+      "musica": null
+    }
+  ],
+  "escala": [
+    {
+      "funcao": "Direção do Culto",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Recepção",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Segurança",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Ministro de Louvor",
+      "nome": "Maiara ⏳"
+    },
+    {
+      "funcao": "Vocalista",
+      "nome": "Beatriz ✅, Leandro Guedes de Oliveira ✅, Lilian Santana Rocha ✅ (Pendentes ⏳: Jeane Inácio, Maiara, Marcos Roberto Martins de Oliveira, Wilmara Cristina)"
+    },
+    {
+      "funcao": "Violão",
+      "nome": "Matheus Moraes ✅, Renato Ignacio ✅"
+    },
+    {
+      "funcao": "Guitarra",
+      "nome": "Renato Ignacio ✅"
+    },
+    {
+      "funcao": "Bateria",
+      "nome": "Anna Júlia Rodrigues de Araújo ⏳"
+    },
+    {
+      "funcao": "Teclado",
+      "nome": "Matheus Moraes ✅"
+    },
+    {
+      "funcao": "Pregação",
+      "nome": "Pr. Fábio Félix"
+    },
+    {
+      "funcao": "Avisos",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Encerramento / Bênção",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Mesa de som",
+      "nome": "Bruno Trindade ⏳, Tarcísio Mota ⏳"
+    },
+    {
+      "funcao": "Multimídia",
+      "nome": "Bruno Trindade ⏳, Fábio Félix ⏳"
+    }
+  ]
+}

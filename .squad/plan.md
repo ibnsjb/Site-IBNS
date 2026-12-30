@@ -62,3 +62,22 @@
 3. **08/11/2026 04:45**: Camila (UX/UI) e Lucas (Frontend) implementam nova interface com Apple HIG, Glassmorphism, Segmented Controls, Run Sheet interativo e safe-areas mobile.
 4. **08/11/2026 04:50**: Diego (QA) e Murilo (DevSecOps) executam a suíte automatizada `test/quality_gate.js`: 105/105 testes aprovados (`QA-PASS 100% & SEC-PASS`).
 5. **08/11/2026 04:52**: Rodrigo (Tech Lead) e André (SRE) autorizam a promoção e merge da branch `dev` para `main` no repositório oficial da IBNS.
+
+---
+
+## 6. Sprint 4 (30/12/2026) · Configuração Holyrics Multi-Dispositivo na Nuvem & Zero Segredos
+- **Classificação**: **Tamanho M (Médio)**
+- **Objetivo**: Mover a configuração dos PCs do Holyrics do `localStorage` para o Supabase `Orbit` com sincronia multi-dispositivo, failover automático na nuvem (`holyrics-relay` v3) e zero credenciais no navegador.
+- **Execução**:
+  - `[✓]` **Otávio (DBA)**: Tabelas `public.ibns_holyrics_profiles` e `public.ibns_holyrics_admin` (RLS ON, `REVOKE ALL` para `PUBLIC`/`anon`/`authenticated`, acesso exclusivo `service_role`, `CHECK` PBKDF2-SHA256 100k).
+  - `[✓]` **Rafael (Backend)**: `holyrics-relay` v3 (`ACTIVE`, `verify_jwt: false`, whitelist pública read-only, PBKDF2-SHA256 100k + `timingSafeEqual`, fallback de env desativado após DB populado, `profile_id` ADM-only, máscaras `3+3`, cache/rate-limit limitados, JSON parse estrito, `POST` obrigatório em `send`/ADM, `502`/`500` sem vazamento interno).
+  - `[✓]` **Lucas (Frontend) + Camila (UX/UI)**: Remoção de `DEFAULT_HOLYRICS_*`/`FALLBACK_HOLYRICS_*`, UI de perfis na nuvem com desbloqueio por Chave ADM (`sessionStorage`, mín. 12 chars), `esc()` escapando `'`, validação `^https?://` e coerção numérica de `bpm`, widget exibindo `Holyrics Offline` no Modo Equipe.
+  - `[✓]` **Diego (QA)**: `test/quality_gate.js` com **199/199 PASS** (verificação de segredos por hash SHA-256 sem credenciais literais) + **14/14 smoke-tests ao vivo**.
+  - `[✓]` **Murilo (DevSecOps / `quality-grader`, read-only)**: `/security-audit` Diff Review + Quality Gate com loop de 3 tentativas.
+
+### Rastreamento do Quality Gate (Sprint 4 · Mín. `9.0/10`)
+| Tentativa | Nota | Veredito | Causa Raiz / Principais Ações |
+| :--- | :--- | :--- | :--- |
+| **1/5** | `8.6 / 10.0` | `REJECTED` (`SEC-FAIL`) | 4 Médios + 4 Baixos: `maskSecret()` sobrepondo chaves curtas, `X-Forwarded-For[0]`/`authFailures` sem cap, `IBNS_ADMIN_SECRET` sobrepondo rotação no DB, SHA-256 simples (8 chars), `profile_id` público sem validação/auth, cache bruto ilimitado, info disclosure em `502`/`500`/fallback `upsert`, `esc()` sem `'`. |
+| **2/5** | `8.8 / 10.0` | `REJECTED` (`SEC-FAIL`) | Código de produção/SQL/HTML em `9.5/10`; bloqueio único: 4 credenciais literais do Holyrics em assertions negativas dentro de `test/quality_gate.js`. |
+| **3/5** | **`9.5 / 10.0`** | **`APPROVED` (`SEC-PASS`)** | Literais removidos de `test/quality_gate.js` (substituídos por hashes SHA-256 + regex); `FULL_REPO_CLEAN` em todo o repositório; **199/199 `QA-PASS`**, **14/14 smoke-tests**, merge `dev` -> `main` liberado. |

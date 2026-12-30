@@ -1,0 +1,251 @@
+{
+  "igreja": "Igreja Batista Nova Sião",
+  "endereco": "Rua Benfica, 573, Jd. Brasil, São Paulo, SP",
+  "data": "2026-12-13",
+  "tipo": "Celebração da Família",
+  "hora": "10:00",
+  "tema": "Os Magos do Oriente",
+  "serie": "Chegou o Natal",
+  "serie_base": "Mateus 2.1-12",
+  "texto_base": "Mateus 2.1-12 (foco nos vv. 2, 7-9, 10-12)",
+  "pregador": "Pr. Valmir",
+  "dirigente": "A definir",
+  "youtube_id": "7FbXpbKCT3E",
+  "youtube_url": "https://www.youtube.com/watch?v=7FbXpbKCT3E",
+  "evento_id": "IBNS_Celebracao_da_Familia_20261213_1000",
+  "ordem": [
+    {
+      "hora": "10:00",
+      "etapa": "Vídeo Devocional / Abertura",
+      "min": 5,
+      "tipo": "liturgia",
+      "responsavel": "Multimídia — César Henrique Matos de Oliveira ✅ (Pendentes ⏳: Fábio Félix, Isa santos)",
+      "observacoes": "Bem Vindo 3.mp4 + contagem regressiva",
+      "musica": null
+    },
+    {
+      "hora": "10:05",
+      "etapa": "Abertura — Música 1: Oh, Vinde, Adoremos (HCC 090)",
+      "min": 5,
+      "tipo": "musica",
+      "responsavel": "Min. Louvor & Adoração (Ministro: Carla Fernanda Soares Araujo ✅)",
+      "observacoes": "1 canção | V1 -> Refrão -> V2 -> Refrão -> V3 -> Refrão -> V4 -> Refrão",
+      "musica": {
+        "id": "1797010474716",
+        "titulo": "Oh, Vinde, Adoremos (Oh, Vinde, Fiéis!)",
+        "artista": "HCC 090",
+        "tom": null,
+        "bpm": null,
+        "video": null,
+        "youtube": null,
+        "letra": null,
+        "cifra": null,
+        "audio": null,
+        "estrutura": "V1 -> Refrão -> V2 -> Refrão -> V3 -> Refrão -> V4 -> Refrão"
+      }
+    },
+    {
+      "hora": "10:10",
+      "etapa": "Boas-vindas, Leitura Bíblica e Oração",
+      "min": 5,
+      "tipo": "liturgia",
+      "responsavel": "Direção — A definir",
+      "observacoes": "Mateus 2.1-12 (foco nos vv. 2, 7-9, 10-12)",
+      "musica": null
+    },
+    {
+      "hora": "10:15",
+      "etapa": "Louvor — Música 2 e Música 3",
+      "min": 12,
+      "tipo": "musica",
+      "responsavel": "Min. Louvor & Adoração (Ministro: Carla Fernanda Soares Araujo ✅)",
+      "observacoes": "2 canções",
+      "musica": [
+        {
+          "id": "1551964314557",
+          "titulo": "Filho Do Deus Vivo (Ao Vivo)",
+          "artista": "Nivea Soares",
+          "tom": "C#m",
+          "bpm": 134,
+          "video": "https://youtu.be/PdJoTcOgwUA",
+          "youtube": "https://youtu.be/PdJoTcOgwUA",
+          "letra": "https://m.letras.mus.br/nivea-soares/filho-do-deus-vivo/",
+          "cifra": "https://m.cifraclub.com.br/nivea-soares/filho-do-deus-vivo/",
+          "audio": "https://www.deezer.com/track/554475872",
+          "estrutura": "V1 -> Pré-Refrão -> Refrão -> V1 -> Pré-Refrão -> Refrão (2x) -> Ponte -> Final"
+        },
+        {
+          "id": "1551964313452",
+          "titulo": "Teu Santo Nome",
+          "artista": "Gabriela Rocha",
+          "tom": "G",
+          "bpm": 142,
+          "video": "https://youtu.be/founBXufLYg",
+          "youtube": "https://youtu.be/founBXufLYg",
+          "letra": "https://www.vagalume.com.br/gabriela-rocha/teu-santo-nome.html",
+          "cifra": "https://m.cifraclub.com.br/gabriela-rocha/teu-santo-nome/",
+          "audio": "https://www.deezer.com/track/89823505",
+          "estrutura": "V1 -> Pré-Refrão -> Refrão -> Pré-Refrão -> Refrão (3x) -> Final"
+        }
+      ]
+    },
+    {
+      "hora": "10:27",
+      "etapa": "Dízimos e Ofertas — Música 4: Teu Reino (Cristo Vivo)",
+      "min": 6,
+      "tipo": "musica",
+      "responsavel": "Min. Louvor & Adoração (Ministro: Carla Fernanda Soares Araujo ✅) / Direção — A definir",
+      "observacoes": "1 canção | Tom F# · 140 BPM | V1 (2x) -> Refrão (2x) -> V1 -> Refrão -> Final",
+      "musica": {
+        "id": "1552175497431",
+        "titulo": "Teu Reino",
+        "artista": "Cristo Vivo",
+        "tom": "F#",
+        "bpm": 140,
+        "video": "https://youtu.be/lMhEFpHzRsY",
+        "youtube": "https://youtu.be/lMhEFpHzRsY",
+        "letra": "https://m.letras.mus.br/ministerio-cristo-vivo/1950960/",
+        "cifra": "https://m.cifraclub.com.br/ministerio-cristo-vivo/teu-reino/",
+        "audio": "https://www.deezer.com/track/729149882",
+        "estrutura": "V1 (2x) -> Refrão (2x) -> V1 -> Refrão -> Final"
+      }
+    },
+    {
+      "hora": "10:33",
+      "etapa": "Oração de transição",
+      "min": 3,
+      "tipo": "oracao",
+      "responsavel": "Direção — A definir",
+      "observacoes": "",
+      "musica": null
+    },
+    {
+      "hora": "10:36",
+      "etapa": "Vídeo — !OBS-chegou_o_natal_abertura",
+      "min": 3,
+      "tipo": "liturgia",
+      "responsavel": "Multimídia — César Henrique Matos de Oliveira ✅ (Pendentes ⏳: Fábio Félix, Isa santos)",
+      "observacoes": "Exibir chegou_o_natal_abertura.mp4 (2m38s) imediatamente antes da mensagem",
+      "musica": null
+    },
+    {
+      "hora": "10:39",
+      "etapa": "Mensagem — Os Magos do Oriente",
+      "min": 40,
+      "tipo": "mensagem",
+      "responsavel": "Pr. Valmir",
+      "observacoes": "Mateus 2.1-12 (foco nos vv. 2, 7-9, 10-12) — Humildade, perseverança e adoração: tudo centrado em Jesus.",
+      "musica": null
+    },
+    {
+      "hora": "11:19",
+      "etapa": "Apresentação — Sião Kids",
+      "min": 8,
+      "tipo": "especial",
+      "responsavel": "Sião Kids",
+      "observacoes": "Apresentação do Sião Kids após a mensagem",
+      "musica": null
+    },
+    {
+      "hora": "11:27",
+      "etapa": "Música 5 (Resposta): Tu És Deus (A Ele)",
+      "min": 5,
+      "tipo": "musica",
+      "responsavel": "Min. Louvor & Adoração (Ministro: Carla Fernanda Soares Araujo ✅)",
+      "observacoes": "Louvor de resposta | Tom C · 70 BPM | V1 -> Pré-Refrão -> V2 -> Pré-Refrão -> Refrão (2x) -> Pré-Refrão -> Refrão -> Pré-Refrão (4x) -> Refrão -> Pré-Refrão -> Refrão -> Final",
+      "musica": {
+        "id": "1769344792679",
+        "titulo": "Tu És Deus (A Ele) (Ao Vivo)",
+        "artista": "O Canto das Igrejas",
+        "tom": "C",
+        "bpm": 70,
+        "video": "https://youtu.be/gS0Y4ID0HbY?si=lYUg035mh35jQbQY",
+        "youtube": "https://youtu.be/gS0Y4ID0HbY?si=lYUg035mh35jQbQY",
+        "letra": "https://www.letras.mus.br/o-canto-das-igrejas/tu-es-deus-a-ele/",
+        "cifra": "https://www.cifraclub.com.br/o-canto-das-igrejas/tu-es-deus-a-ele/",
+        "audio": "https://open.spotify.com/track/1Gol2VjZYbYBsptumlr8jy?si=lqQd0QrKT32GzJjo9GxPbA",
+        "estrutura": "V1 -> Pré-Refrão -> V2 -> Pré-Refrão -> Refrão (2x) -> Pré-Refrão -> Refrão -> Pré-Refrão (4x) -> Refrão -> Pré-Refrão -> Refrão -> Final"
+      }
+    },
+    {
+      "hora": "11:32",
+      "etapa": "Avisos da Igreja",
+      "min": 5,
+      "tipo": "aviso",
+      "responsavel": "A definir",
+      "observacoes": "Inclui divulgação do Musical de Natal 18–20/12, Campanha de Alimentos, Oferta Natal Missões e Sião Kids, PGMs",
+      "musica": null
+    },
+    {
+      "hora": "11:37",
+      "etapa": "Encerramento / Bênção final",
+      "min": 3,
+      "tipo": "bencao",
+      "responsavel": "Pastoral / Direção — A definir",
+      "observacoes": "",
+      "musica": null
+    }
+  ],
+  "escala": [
+    {
+      "funcao": "Direção do Culto",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Recepção",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Segurança",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Ministro de Louvor",
+      "nome": "Carla Fernanda Soares Araujo ✅"
+    },
+    {
+      "funcao": "Vocalista",
+      "nome": "Carla Fernanda Soares Araujo ✅, Jeane Inácio ✅ (Pendentes ⏳: Julia Soares, Leandro Guedes de Oliveira, Lilian Santana Rocha, Wilmara Cristina)"
+    },
+    {
+      "funcao": "Violão",
+      "nome": "Renato Ignacio ✅ (Pendente ⏳: Bruno César de Oliveira)"
+    },
+    {
+      "funcao": "Guitarra",
+      "nome": "Renato Ignacio ✅ (Pendente ⏳: Bruno César de Oliveira)"
+    },
+    {
+      "funcao": "Baixo",
+      "nome": "Rodney conde sabio ⏳"
+    },
+    {
+      "funcao": "Bateria",
+      "nome": "Anna Júlia Rodrigues de Araújo ⏳"
+    },
+    {
+      "funcao": "Pregação",
+      "nome": "Pr. Valmir"
+    },
+    {
+      "funcao": "Avisos",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Encerramento / Bênção",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Mesa de som",
+      "nome": "César Henrique Matos de Oliveira ✅ (Pendente ⏳: Tarcísio Mota)"
+    },
+    {
+      "funcao": "Multimídia",
+      "nome": "César Henrique Matos de Oliveira ✅ (Pendentes ⏳: Fábio Félix, Isa santos)"
+    },
+    {
+      "funcao": "Fotografia",
+      "nome": "Isa santos ⏳"
+    }
+  ]
+}

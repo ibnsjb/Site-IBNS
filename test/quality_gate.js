@@ -1,16 +1,17 @@
 /**
- * Quality Gate & Security Test Suite - Site IBNS (Sprint 3)
+ * Quality Gate & Security Test Suite - Site IBNS (Sprint 4)
  * Executado por Diego (QA) e Murilo (DevSecOps)
- * Cobertura de Holyrics Ao Vivo Global, UX Pública vs Equipe, Admin Gear, Playlist e Culto de Ação de Graças
+ * Cobertura de Configuração Cloud Multi-dispositivo do Holyrics (Zero Segredos), Relay v3 PBKDF2, UX e Liturgia
  */
 
 const fs = require('fs');
 const path = require('path');
 const assert = require('assert');
 const vm = require('vm');
+const crypto = require('crypto');
 
 console.log('====================================================');
-console.log('⛪ QUALITY GATE & SECURITY AUDIT · SITE IBNS (SPRINT 3)');
+console.log('⛪ QUALITY GATE & SECURITY AUDIT · SITE IBNS (SPRINT 4)');
 console.log('====================================================\n');
 
 let passCount = 0;
@@ -73,7 +74,7 @@ const requiredIds = [
   'admin-content',
   'modal-senha',
 
-  // Integração Litúrgica & Holyrics (Sprint 2 + Sprint 3)
+  // Integração Litúrgica & Holyrics (Sprint 2 + Sprint 3 + Sprint 4 Cloud)
   'integracao-section',
   'integracao-tab-json',
   'integracao-tab-holyrics',
@@ -86,8 +87,17 @@ const requiredIds = [
   'json-file-input',
   'json-import-log',
   'btn-carregar-acao-gracas',
+  'holyrics-admin-key',
+  'holyrics-cloud-auth-badge',
+  'holyrics-profiles-panel',
+  'holyrics-profiles-list',
+  'holyrics-profile-form',
+  'holyrics-profile-label',
+  'holyrics-profile-enabled',
   'holyrics-api-key',
   'holyrics-token',
+  'holyrics-admin-rotate-box',
+  'holyrics-new-admin-key',
   'btn-testar-holyrics',
   'btn-sync-holyrics-repertorio',
   'holyrics-status-card',
@@ -206,7 +216,19 @@ const requiredFunctions = [
   'carregarJSONAcaoDeGracas',
   'baixarTemplateCultoJSON',
   'getHolyricsConfig',
+  'getHolyricsAdminKey',
+  'setHolyricsAdminKey',
+  'holyricsAdminConfigRequest',
   'holyricsRequest',
+  'desbloquearAdminHolyrics',
+  'bloquearAdminHolyrics',
+  'carregarPerfisHolyricsNuvem',
+  'renderPerfisHolyricsNuvem',
+  'salvarPerfilHolyricsNuvem',
+  'moverPerfilHolyrics',
+  'togglePerfilHolyrics',
+  'removerPerfilHolyrics',
+  'rotacionarChaveAdmHolyrics',
   'testarConexaoHolyrics',
   'sincronizarRepertorioHolyrics',
   'atualizarHolyricsAoVivo',
@@ -257,7 +279,14 @@ const vmContext = {
   localStorage: {
     store: {},
     getItem(k) { return this.store[k] || null; },
-    setItem(k, v) { this.store[k] = String(v); }
+    setItem(k, v) { this.store[k] = String(v); },
+    removeItem(k) { delete this.store[k]; }
+  },
+  sessionStorage: {
+    store: {},
+    getItem(k) { return this.store[k] || null; },
+    setItem(k, v) { this.store[k] = String(v); },
+    removeItem(k) { delete this.store[k]; }
   },
   fetch: () => Promise.resolve(),
   setInterval: () => 1,
@@ -375,32 +404,124 @@ test('Função sugerirTemplatePorData() sugere Sião Kids para 4º domingo do m�
   assert.strictEqual(elements['f-hora'].value, '10:00');
 });
 
-// 4.5 Testes de Configuração e Relay do Holyrics
-test('Função getHolyricsConfig() carrega credenciais do plano Advanced', () => {
+// 4.5 Testes de Configuração e Relay do Holyrics (Sprint 4 Cloud-Managed, Zero Segredos no Cliente)
+test('Função getHolyricsConfig() opera em modo nuvem sem expor api_key/token no navegador', () => {
   const cfg = vmContext.getHolyricsConfig();
-  assert(cfg.apiKey, 'apiKey não configurada');
-  assert(cfg.token, 'token não configurado');
-  assert.strictEqual(cfg.apiKey, 'HXHSJKJuL5hDxHoxCYOnuUmtW1sqSLONOPWFDaaj6nbJqJPfAcIN8Q3KMRgiu8Lc');
-  assert.strictEqual(cfg.token, '92UDttLU8196OFX5');
+  assert.strictEqual(cfg.cloudManaged, true, 'cloudManaged deve ser true');
+  assert(cfg.relayUrl && cfg.relayUrl.includes('/functions/v1/holyrics-relay'), 'relayUrl inválida');
+  assert.strictEqual(cfg.apiKey, undefined, 'apiKey NÃO deve existir no cliente');
+  assert.strictEqual(cfg.token, undefined, 'token NÃO deve existir no cliente');
+  assert.strictEqual(vmContext.localStorage.getItem('ibns_holyrics_api_key'), null, 'localStorage não deve guardar api_key');
+  assert.strictEqual(vmContext.localStorage.getItem('ibns_holyrics_token'), null, 'localStorage não deve guardar token');
 });
 
-test('Função holyricsRequest() envia headers api_key e token conforme doc oficial Holyrics', async () => {
+test('Função holyricsRequest() chama o relay sem enviar api_key/token em leituras públicas', async () => {
   let calledUrl = '';
   let calledHeaders = {};
+  vmContext.window.holyricsActiveProfile = null;
   vmContext.fetch = (url, opts) => {
     calledUrl = url;
     calledHeaders = opts.headers;
     return Promise.resolve({
-      json: () => Promise.resolve({ status: 'ok', response_status: 'ok', response: { status: 'ok', data: { text: 'Santo, Santo' } } })
+      status: 200,
+      json: () => Promise.resolve({
+        status: 'ok',
+        response_status: 'ok',
+        activeProfile: 'Backup / Notebook',
+        activeProfileId: 'backup-notebook',
+        response: { status: 'ok', data: { name: 'Santo, Santo' } }
+      })
     });
   };
-  const res = await vmContext.holyricsRequest('GetCPInfo');
-  assert(calledUrl.includes('GetCPInfo'), 'URL Holyrics não contém a ação GetCPInfo');
-  assert.strictEqual(calledHeaders['api_key'], 'HXHSJKJuL5hDxHoxCYOnuUmtW1sqSLONOPWFDaaj6nbJqJPfAcIN8Q3KMRgiu8Lc');
-  assert.strictEqual(calledHeaders['token'], '92UDttLU8196OFX5');
-  assert.strictEqual(calledHeaders['Content-Type'], 'application/json');
+  const res = await vmContext.holyricsRequest('GetCurrentPresentation', { include_slides: true });
+  assert(calledUrl.includes('holyrics-relay') && calledUrl.includes('GetCurrentPresentation'), 'URL do relay inválida');
+  assert.strictEqual(calledHeaders['api_key'], undefined, 'Não deve enviar api_key do cliente');
+  assert.strictEqual(calledHeaders['token'], undefined, 'Não deve enviar token do cliente');
+  assert.strictEqual(calledHeaders['X-IBNS-Admin-Key'], undefined, 'Leitura pública não deve exigir X-IBNS-Admin-Key');
   assert.strictEqual(res.status, 'ok');
+  assert.strictEqual(res.activeProfile, 'Backup / Notebook');
   assert.strictEqual(res.ok, true);
+});
+
+test('Função holyricsRequest() bloqueia ações de escrita sem Chave ADM desbloqueada', async () => {
+  vmContext.sessionStorage.removeItem('ibns_holyrics_admin_key');
+  let fetchCalled = false;
+  vmContext.fetch = () => { fetchCalled = true; return Promise.resolve({ status: 200, json: () => Promise.resolve({}) }); };
+  const res = await vmContext.holyricsRequest('AddToPlaylist', { items: [] }, 'send');
+  assert.strictEqual(fetchCalled, false, 'Não deve disparar request de escrita sem X-IBNS-Admin-Key');
+  assert.strictEqual(res.status, 'error');
+  assert.strictEqual(res.key, 'admin_locked');
+});
+
+test('Função holyricsRequest() envia X-IBNS-Admin-Key em ações administrativas desbloqueadas', async () => {
+  vmContext.setHolyricsAdminKey('dummy-admin-key-test');
+  let calledHeaders = {};
+  vmContext.fetch = (url, opts) => {
+    calledHeaders = opts.headers;
+    return Promise.resolve({ status: 200, json: () => Promise.resolve({ status: 'ok', response: { status: 'ok', data: {} } }) });
+  };
+  const res = await vmContext.holyricsRequest('SetCurrentSchedule', { event_id: '123' }, 'request');
+  assert.strictEqual(calledHeaders['X-IBNS-Admin-Key'], 'dummy-admin-key-test');
+  assert.strictEqual(calledHeaders['api_key'], undefined);
+  assert.strictEqual(res.status, 'ok');
+  vmContext.setHolyricsAdminKey('');
+});
+
+test('Auditoria SEC (Sprint 4): Zero chaves reais ou constantes DEFAULT/FALLBACK hardcoded no index.html', () => {
+  assert(!content.includes('DEFAULT_HOLYRICS_API_KEY'), 'DEFAULT_HOLYRICS_API_KEY ainda presente!');
+  assert(!content.includes('FALLBACK_HOLYRICS_API_KEY'), 'FALLBACK_HOLYRICS_API_KEY ainda presente!');
+  assert(!content.includes('DEFAULT_HOLYRICS_TOKEN'), 'DEFAULT_HOLYRICS_TOKEN ainda presente!');
+  assert(!content.includes('FALLBACK_HOLYRICS_TOKEN'), 'FALLBACK_HOLYRICS_TOKEN ainda presente!');
+  // Verificação por hash SHA-256 (sem manter credenciais literais no arquivo de teste)
+  const forbiddenHashes = new Set([
+    '9c9623aced17f8d6e82899fa92f630e4a2b3ee81599d11e925d2776eb5b11e95',
+    'ffa6cdef60196f410cd582e915576ee7f2d285984109b83b3b37499acd4069c2',
+    'ffa6c6290cb0c708aaead7d3ef031507324fa5409410a59d4f602a024b93defa',
+    '15014e4ae49d90bfe302e0c08830eb442f3822256275c076b916f45381cb2414'
+  ]);
+  const tokens = content.match(/[A-Za-z0-9]{16,64}/g) || [];
+  for (const tok of tokens) {
+    if (tok.length === 16 || tok.length === 64) {
+      const digest = crypto.createHash('sha256').update(tok).digest('hex');
+      assert(!forbiddenHashes.has(digest), 'Credencial legada do Holyrics detectada no index.html (match SHA-256)!');
+    }
+  }
+  assert(!/\b(api_key|token)\s*[:=]\s*['"][A-Za-z0-9]{16,}['"]/.test(content), 'Atribuição literal de credencial Holyrics detectada no index.html!');
+});
+
+test('Auditoria SEC (Sprint 4.2): esc() escapa aspas simples e renderPlaylistHolyrics valida http(s) e bpm numérico', () => {
+  assert.strictEqual(vmContext.esc(`<a href='x'>"y"&z</a>`), '&lt;a href=&#39;x&#39;&gt;&quot;y&quot;&amp;z&lt;/a&gt;');
+  const listEl = { innerHTML: '' };
+  const countEl = { textContent: '' };
+  vmContext.document.getElementById = (id) => {
+    if (id === 'holyrics-playlist-list') return listEl;
+    if (id === 'holyrics-playlist-count') return countEl;
+    return null;
+  };
+  vmContext.window.holyricsPlaylist = [{
+    title: "Canção 'Segura'",
+    artist: 'IBNS',
+    bpm: '120<script>alert(1)</script>',
+    streaming: { audio: { youtube: 'javascript:alert(1)' } },
+    extras: { Cifra: 'data:text/html,<script>alert(1)</script>' }
+  }];
+  vmContext.renderPlaylistHolyrics();
+  assert(!listEl.innerHTML.includes('javascript:alert'), 'URL javascript: não foi bloqueada em ytUrl!');
+  assert(!listEl.innerHTML.includes('data:text/html'), 'URL data: não foi bloqueada em cifraUrl!');
+  assert(!listEl.innerHTML.includes('<script>'), 'BPM não numérico vazou markup!');
+  assert(listEl.innerHTML.includes('&#39;Segura&#39;'), 'Aspas simples não escapadas no título!');
+});
+
+test('Auditoria SEC (Sprint 4.2): Chave ADM exige mínimo de 12 caracteres no frontend e backend', () => {
+  assert(content.includes('if (newKey.length < 12)'), 'Validação mínima de 12 caracteres ausente em index.html');
+  assert(content.includes('mín. 12 caracteres'), 'Placeholder de 12 caracteres ausente em index.html');
+  const relaySrc = fs.readFileSync(path.join(__dirname, '..', 'supabase', 'functions', 'holyrics-relay', 'index.ts'), 'utf8');
+  assert(relaySrc.includes('PBKDF2_ITERATIONS = 100_000'), 'PBKDF2 100k ausente no relay');
+  assert(relaySrc.includes('if (s.length < 16) return "••••"'), 'maskSecret ainda expõe segredos curtos');
+  assert(relaySrc.includes('if (newKey.length < 12 || newKey.length > 128)'), 'Mínimo 12 chars ausente no relay');
+  assert(relaySrc.includes('MAX_CACHE_SIZE = 50'), 'Limite de cache ausente no relay');
+  assert(relaySrc.includes('MAX_AUTH_MAP_SIZE = 500'), 'Limite de rate-limit map ausente no relay');
+  assert(relaySrc.includes('if (rawId && !PROFILE_ID_RE.test(rawId))'), 'Validação estrita de rawId ausente em upsert');
 });
 
 test('Rótulo do progresso litúrgico alterado para "Progresso do Culto" conforme item 4', () => {
@@ -545,6 +666,84 @@ test('Sprint 3: Botão de Ação de Graças no Painel Admin pré-carrega JSON co
 });
 
 // ========================================================
+// 4.9 Testes de Envio Universal Holyrics & Filtros (Sprint 3.1)
+// ========================================================
+test('Função getMesAbreviado() converte mês numérico em 3 letras maiúsculas', () => {
+  assert(typeof vmContext.getMesAbreviado === 'function', 'getMesAbreviado deve ser função');
+  assert.strictEqual(vmContext.getMesAbreviado('01'), 'JAN');
+  assert.strictEqual(vmContext.getMesAbreviado('02'), 'FEV');
+  assert.strictEqual(vmContext.getMesAbreviado('03'), 'MAR');
+  assert.strictEqual(vmContext.getMesAbreviado('11'), 'NOV');
+  assert.strictEqual(vmContext.getMesAbreviado('12'), 'DEZ');
+  assert.strictEqual(vmContext.getMesAbreviado(''), '--');
+});
+
+test('Filtros de Ano e Mês presentes no Painel Admin', () => {
+  assert(content.includes('id="filter-ano"'), 'Select filter-ano ausente');
+  assert(content.includes('id="filter-mes"'), 'Select filter-mes ausente');
+  assert(content.includes('filter-ano'), 'Filtro por ano ausente');
+});
+
+test('Botões de Envio Universal ao Holyrics implementados no Form, Lista e Culto', () => {
+  assert(content.includes('id="btn-salvar-enviar-holyrics"'), 'Botão btn-salvar-enviar-holyrics ausente');
+  assert(content.includes('enviarCultoAtivoParaHolyrics()'), 'Chamada a enviarCultoAtivoParaHolyrics ausente no Culto');
+  assert(content.includes('enviarEventoParaHolyrics('), 'Chamada a enviarEventoParaHolyrics ausente');
+});
+
+test('Funções de Envio Universal ao Holyrics definidas no escopo', () => {
+  assert(typeof vmContext.construirItensHolyricsParaEvento === 'function', 'construirItensHolyricsParaEvento ausente');
+  assert(typeof vmContext.enviarEventoParaHolyrics === 'function', 'enviarEventoParaHolyrics ausente');
+  assert(typeof vmContext.enviarCultoAtivoParaHolyrics === 'function', 'enviarCultoAtivoParaHolyrics ausente');
+  assert(typeof vmContext.salvarEEnviarHolyrics === 'function', 'salvarEEnviarHolyrics ausente');
+});
+
+test('Função formatarLetraDuasLinhas() quebra letras rigorosamente em 2 linhas por slide', () => {
+  assert(typeof vmContext.formatarLetraDuasLinhas === 'function', 'formatarLetraDuasLinhas deve ser função');
+  const letraExemplo = `
+    [Estrofe 1]
+    O tempo passou
+    E faz tanto tempo
+    Que eu te vi
+    Pra não mais ser o mesmo
+
+    [Verso 2]
+    Cidades distantes
+    E um pouco hesitante
+
+    [Coro]
+    Eu te amo mais do que
+    No dia em que te conheci
+  `;
+  const slides = vmContext.formatarLetraDuasLinhas(letraExemplo);
+  assert.strictEqual(slides.length, 4, 'Deve gerar exatamente 4 slides para o exemplo com seções');
+  assert.strictEqual(slides[0].slide_description, 'V1', 'Estrofe 1 deve mapear para V1');
+  assert.strictEqual(slides[1].slide_description, 'V1', 'Continuação de Estrofe 1 deve mapear para V1');
+  assert.strictEqual(slides[2].slide_description, 'V2', 'Verso 2 deve mapear para V2');
+  assert.strictEqual(slides[3].slide_description, 'Refrão', 'Coro deve mapear para Refrão');
+
+  slides.forEach((s, idx) => {
+    const qtdLinhas = s.text.split('\n').length;
+    assert(qtdLinhas <= 2, `Slide ${idx + 1} possui mais de 2 linhas: ${qtdLinhas}`);
+  });
+});
+
+test('Função mapearDescricaoSlide() mapeia aliases canônicos para tags de cor do Holyrics', () => {
+  assert(typeof vmContext.mapearDescricaoSlide === 'function', 'mapearDescricaoSlide deve ser função');
+  assert.strictEqual(vmContext.mapearDescricaoSlide('Verso 1'), 'V1');
+  assert.strictEqual(vmContext.mapearDescricaoSlide('Estrofe 1'), 'V1');
+  assert.strictEqual(vmContext.mapearDescricaoSlide('Verso 2'), 'V2');
+  assert.strictEqual(vmContext.mapearDescricaoSlide('Estrofe 3'), 'V3');
+  assert.strictEqual(vmContext.mapearDescricaoSlide('Estrofe 4'), 'V4');
+  assert.strictEqual(vmContext.mapearDescricaoSlide('Coro'), 'Refrão');
+  assert.strictEqual(vmContext.mapearDescricaoSlide('Chorus'), 'Refrão');
+  assert.strictEqual(vmContext.mapearDescricaoSlide('Pre-Chorus'), 'Pré-Refrão');
+  assert.strictEqual(vmContext.mapearDescricaoSlide('Bridge'), 'Ponte');
+  assert.strictEqual(vmContext.mapearDescricaoSlide('Outro'), 'Final');
+  assert.strictEqual(vmContext.mapearDescricaoSlide('Intro'), 'I');
+  assert.strictEqual(vmContext.mapearDescricaoSlide('Solo'), 'S');
+});
+
+// ========================================================
 // 5. Testes de Conformidade Apple HIG & Safe-Areas
 // ========================================================
 test('CSS inclui suporte estrito a Safe-Areas do iPhone e Android', () => {
@@ -583,7 +782,7 @@ console.log(`FALHAS: ${failCount}`);
 console.log('====================================================');
 
 if (failCount === 0) {
-  console.log('\n🌟 LAUDO DUPLO OFICIAL: QA-PASS 100% & SEC-PASS HOMOLOGADO (SPRINT 3)!');
+  console.log('\n🌟 LAUDO DUPLO OFICIAL: QA-PASS 100% & SEC-PASS HOMOLOGADO (SPRINT 4)!');
   process.exit(0);
 } else {
   console.error('\n🚫 QUALITY GATE REPROVADO. Corrija as falhas antes do merge.');

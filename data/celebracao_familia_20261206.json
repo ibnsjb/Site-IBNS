@@ -1,0 +1,216 @@
+{
+  "igreja": "Igreja Batista Nova Sião",
+  "endereco": "Rua Benfica, 573, Jd. Brasil, São Paulo, SP",
+  "data": "2026-12-06",
+  "tipo": "Celebração da Família",
+  "hora": "10:00",
+  "tema": "A Estrela de Belém",
+  "serie": "Chegou o Natal",
+  "serie_base": "Mateus 2.1-12",
+  "texto_base": "Mateus 2.1-12 (vv. 2, 9-10)",
+  "pregador": "Pr. Fábio",
+  "dirigente": "A definir",
+  "youtube_id": "IAILdmqfJbI",
+  "youtube_url": "https://www.youtube.com/watch?v=IAILdmqfJbI",
+  "evento_id": "IBNS_Celebracao_da_Familia_20261206_1000",
+  "ordem": [
+    {
+      "hora": "10:00",
+      "etapa": "Vídeo Devocional / Abertura",
+      "min": 5,
+      "tipo": "liturgia",
+      "responsavel": "Multimídia — Bruno Trindade ⏳, Fábio Félix ⏳",
+      "observacoes": "",
+      "musica": null
+    },
+    {
+      "hora": "10:05",
+      "etapa": "Abertura — Música 1: Venham à Mesa",
+      "min": 5,
+      "tipo": "musica",
+      "responsavel": "Equipe Manancial (Ministro: Maiara ✅)",
+      "observacoes": "Tom C · 152 BPM | V1 (2x) -> Refrão -> V1 -> Refrão -> Ponte -> Refrão (2x) -> V2 -> Final (Refrão 2x)",
+      "musica": {
+        "titulo": "Venham à Mesa",
+        "artista": "O Canto das Igrejas e Marsena",
+        "tom": "C",
+        "bpm": 152,
+        "youtube": "https://www.youtube.com/watch?v=VxahoLVzOj8&list=RDVxahoLVzOj8&start_radio=1",
+        "cifra": "https://www.cifraclub.com.br/ibab-celebracao/venham-a-mesa/",
+        "id": "1791723756952",
+        "estrutura": "V1 (2x) -> Refrão -> V1 -> Refrão -> Ponte -> Refrão (2x) -> V2 -> Final (Refrão 2x)"
+      }
+    },
+    {
+      "hora": "10:10",
+      "etapa": "Boas-vindas, Leitura Bíblica e Oração",
+      "min": 5,
+      "tipo": "liturgia",
+      "responsavel": "Direção — A definir",
+      "observacoes": "Mateus 2.1-12 (vv. 2, 9-10)",
+      "musica": null
+    },
+    {
+      "hora": "10:15",
+      "etapa": "Louvor — Música 2: Sublime (Ao Vivo)",
+      "min": 6,
+      "tipo": "musica",
+      "responsavel": "Equipe Manancial (Ministro: Maiara ✅)",
+      "observacoes": "Tom D · 125 BPM | V1 -> Refrão (1x) -> V1 -> Refrão (2x) -> Ponte (2x) -> Refrão -> Ponte (2x) -> Final (Refrão 2x + Coda)",
+      "musica": {
+        "titulo": "Sublime (Ao Vivo)",
+        "artista": "fhop music",
+        "tom": "D",
+        "bpm": 125,
+        "youtube": "https://www.youtube.com/watch?v=7GWZwO0MdsY",
+        "cifra": "https://www.cifraclub.com.br/florianopolis-house-of-prayer/sublime/",
+        "id": "1795827780410",
+        "estrutura": "V1 -> Refrão (1x) -> V1 -> Refrão (2x) -> Ponte (2x) -> Refrão -> Ponte (2x) -> Final (Refrão 2x + Coda)"
+      }
+    },
+    {
+      "hora": "10:21",
+      "etapa": "Louvor — Música 3: Agradeço (Ao Vivo)",
+      "min": 6,
+      "tipo": "musica",
+      "responsavel": "Equipe Manancial (Ministro: Maiara ✅)",
+      "observacoes": "Tom A · 60 BPM | V1 -> Pré-Refrão -> R -> //PASSAGEM -> V1 -> Pré-Refrão -> R (2x) -> V2 -> R (2x)",
+      "musica": {
+        "titulo": "Agradeço (Ao Vivo)",
+        "artista": "Paulo Cesar Baruk",
+        "tom": "A",
+        "bpm": 60,
+        "youtube": "https://youtu.be/EGfPwMFxMxU?si=XVi51dtyR6n2xN5C",
+        "cifra": "https://www.cifraclub.com.br/paulo-cesar-baruk/te-agradeco/",
+        "id": "1732600053539",
+        "estrutura": "V1 -> Pré-Refrão -> R -> //PASSAGEM -> V1 -> Pré-Refrão -> R (2x) -> V2 -> R -> F"
+      }
+    },
+    {
+      "hora": "10:27",
+      "etapa": "Dízimos e Ofertas",
+      "min": 5,
+      "tipo": "liturgia",
+      "responsavel": "Direção — A definir",
+      "observacoes": "2 Coríntios 9.7 (fundo instrumental)",
+      "musica": null
+    },
+    {
+      "hora": "10:32",
+      "etapa": "Celebração da Ceia do Senhor — Música 4: Vim para Adorar-Te",
+      "min": 13,
+      "tipo": "especial",
+      "responsavel": "Equipe Manancial (Ministro: Maiara ✅)",
+      "observacoes": "Momento Especial — 1º domingo | Tom E · 76 BPM | V1 -> Refrão -> V2 -> Refrão (2x) -> Ponte (6x) -> Final",
+      "musica": {
+        "titulo": "Vim para Adorar-Te",
+        "artista": "Ministério Adoração & Adoradores",
+        "tom": "E",
+        "bpm": 76,
+        "youtube": "https://youtu.be/-4AAHPM98Do",
+        "cifra": "https://m.cifraclub.com.br/adoracao-e-adoradores/vim-para-adorar-te/",
+        "id": "1551964313152",
+        "estrutura": "V1 -> Refrão -> V2 -> Refrão (2x) -> Ponte (6x) -> Final"
+      }
+    },
+    {
+      "hora": "10:45",
+      "etapa": "Oração de transição",
+      "min": 3,
+      "tipo": "oracao",
+      "responsavel": "Direção — A definir",
+      "observacoes": "",
+      "musica": null
+    },
+    {
+      "hora": "10:48",
+      "etapa": "Vídeo — !OBS-chegou_o_natal_abertura",
+      "min": 3,
+      "tipo": "liturgia",
+      "responsavel": "Multimídia — Bruno Trindade ⏳, Fábio Félix ⏳",
+      "observacoes": "Exibir !OBS-chegou_o_natal_abertura.mp4 (2m38s) imediatamente antes da mensagem",
+      "musica": null
+    },
+    {
+      "hora": "10:51",
+      "etapa": "Mensagem — A Estrela de Belém",
+      "min": 40,
+      "tipo": "mensagem",
+      "responsavel": "Pr. Fábio",
+      "observacoes": "Mateus 2.1-12 (vv. 2, 9-10) — A luz pertence a Cristo. Nós apenas a refletimos.",
+      "musica": null
+    },
+    {
+      "hora": "11:31",
+      "etapa": "Oração de resposta e Avisos da Igreja",
+      "min": 5,
+      "tipo": "aviso",
+      "responsavel": "Pastoral / Direção — A definir",
+      "observacoes": "Campanha Alimentos, Musical 18-20/12, Oferta Natal, PGMs",
+      "musica": null
+    },
+    {
+      "hora": "11:36",
+      "etapa": "Encerramento / Bênção final",
+      "min": 3,
+      "tipo": "bencao",
+      "responsavel": "Pastoral / Direção — A definir",
+      "observacoes": "",
+      "musica": null
+    }
+  ],
+  "escala": [
+    {
+      "funcao": "Direção do Culto",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Recepção",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Segurança",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Ministro de Louvor",
+      "nome": "Maiara ✅"
+    },
+    {
+      "funcao": "Vocal",
+      "nome": "Maiara ✅, Jeane Inácio ✅, Leandro Guedes de Oliveira ✅ (Pendentes ⏳: Beatriz, Bruno César, Lilian, Marcos Roberto)"
+    },
+    {
+      "funcao": "Violão / Guitarra",
+      "nome": "Renato Ignacio ✅ (Pendentes ⏳: Bruno César, Matheus Moraes)"
+    },
+    {
+      "funcao": "Bateria",
+      "nome": "Anna Júlia Rodrigues de Araújo ✅"
+    },
+    {
+      "funcao": "Teclado",
+      "nome": "Matheus Moraes ⏳"
+    },
+    {
+      "funcao": "Pregação",
+      "nome": "Pr. Fábio"
+    },
+    {
+      "funcao": "Avisos",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Encerramento / Bênção",
+      "nome": "A definir"
+    },
+    {
+      "funcao": "Som",
+      "nome": "Bruno Trindade ⏳"
+    },
+    {
+      "funcao": "Multimídia",
+      "nome": "Bruno Trindade ⏳, Fábio Félix ⏳"
+    }
+  ]
+}
